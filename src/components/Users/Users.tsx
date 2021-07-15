@@ -23,6 +23,7 @@ export function Users(props: UsersType) {
             onPageChanged={props.onPageChanged} />
         {
             props.users.map(u => <User
+                key={u.id}
                 user={u}
                 followingProgress={props.followingProgress}
                 followThunkCreator={props.followThunkCreator}

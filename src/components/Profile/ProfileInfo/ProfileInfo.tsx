@@ -1,12 +1,12 @@
-import { ProfileDataType } from '../../../redux/profileReducer';
+import { ContactsType, ProfileDataType } from '../../../redux/profileReducer';
 import { Preloader } from '../../common/Preloader/Preloader';
 import p from './ProfileInfo.module.css'
 import { ProfileStatus } from './ProfileStatus';
 import { Contacts } from './Contacts/Contacts'
-import { useState } from 'react';
+import React, { ChangeEvent, useState } from 'react';
 import { ProfileReduxDataForm } from './ProfileDataForm/ProfileDataForm'
 type PropsType = {
-  profile: ProfileDataType
+  profile: ProfileDataType | null
   isOwner: boolean
   status: string
   updateStatus: (userId: string) => void
@@ -21,16 +21,16 @@ export function ProfileInfo(props: PropsType) {
   if (!props.profile) { return <Preloader /> }
 
 
-  const onMainPhotoSelected = (e: any) => {
-    if (e.target.files.length) {
+  const onMainPhotoSelected = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length) {
       props.savePhoto(e.target.files[0]);
-      debugger
-    }
+  }
   }
 
 
 
-  const onSubmit = (formData: any) => {
+  const onSubmit = (formData: ProfilerDataType) => {
+    //@ts-ignore
     props.saveProfile(formData).then(
       () => {
         setEditMode(false);
@@ -73,7 +73,7 @@ type ProfilerDataType = {
 export const ProfileData = ({ profile, isOwner, goToEditMode }: any) => {
   return (<div>
     {!isOwner && <div><button onClick={goToEditMode}
-    disabled//!--------------------------------------------------------------------
+      disabled//!--------------------------------------------------------------------
     >edit</button></div>}
     <div>
       <b>Full name</b>: {profile.fullName}
@@ -91,10 +91,9 @@ export const ProfileData = ({ profile, isOwner, goToEditMode }: any) => {
         <b>About me</b>: {profile.aboutMe}
       </div>
     </div><b>Contacts:</b>
-    {//@ts-ignore
+    {
       Object.keys(profile?.contacts).map(key => {
-        //@ts-ignore
-        return <Contacts key={key} contactTitle={key} contactValue={profile.contacts[key]} />
+        return <Contacts key={key} contactTitle={key} contactValue={profile.contacts[key as keyof ContactsType]} />
       })}
 
 

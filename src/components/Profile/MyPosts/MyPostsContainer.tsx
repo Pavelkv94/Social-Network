@@ -1,6 +1,5 @@
 import { connect } from 'react-redux';
-import { Dispatch } from 'redux';
-import { PostDataType,  actions } from '../../../redux/profileReducer';
+import { PostDataType, actions } from '../../../redux/profileReducer';
 import { ReduxStateType } from '../../../redux/redux-store';
 import { MyPosts } from './MyPosts';
 
@@ -14,4 +13,4 @@ let mapStateToProps = (state: ReduxStateType): MapStateToPropsType => {
     }
 };
 
-export const MyPostsContainer = connect(mapStateToProps, {  addPost: actions.addPostActionCreator })(MyPosts);
+export const MyPostsContainer = connect(mapStateToProps, { addPost: actions.addPostActionCreator })(MyPosts);

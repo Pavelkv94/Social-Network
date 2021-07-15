@@ -18,7 +18,7 @@ type MapDispatchPropsType = {
     getUserStatus: (userId: number | null) => void
     updateUserStatus: (status: string) => void
     savePhotoTC: (e: any) => void
-    saveProfileTC: (formData: ProfileDataType) => void
+    saveProfileTC: (formData: ProfileDataType) => Promise<any>
 }
 type PathParamsType = {
     userId: string

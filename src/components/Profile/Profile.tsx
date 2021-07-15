@@ -3,7 +3,7 @@ import { MyPostsContainer } from './MyPosts/MyPostsContainer';
 import { ProfileInfo } from './ProfileInfo/ProfileInfo';
 
 export type ProfileType = {
-  profile: ProfileDataType
+  profile: ProfileDataType | null
   isOwner: boolean
   status: string
   getUserProfileThunkCreator: (userId: number | null) => void

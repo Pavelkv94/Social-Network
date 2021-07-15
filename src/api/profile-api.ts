@@ -1,4 +1,3 @@
-import { ProfileType } from "../components/Profile/Profile";
 import { ProfileDataType } from "../redux/profileReducer";
 import { PhotosType } from "../redux/usersReducer";
 import { APIResponseType, instance } from "./api";

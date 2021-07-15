@@ -1,5 +1,4 @@
-import React, { ChangeEvent } from 'react';
-import { Redirect } from 'react-router';
+import React from 'react';
 import { Field, InjectedFormProps, reduxForm } from 'redux-form';
 import { UserMessageType, UserType } from '../../redux/dialogsReducer';
 import { maxLengthCreator, requiredField } from '../../utils/validators/validators';
