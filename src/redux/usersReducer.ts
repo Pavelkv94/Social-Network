@@ -32,14 +32,6 @@ export type UsersStateType = {
 type ActionsTypes = InferActionsTypes<typeof actions>
 type ThunkType = BaseThunkType<ActionsTypes>
 
-export type FollowType = ReturnType<typeof actions.followSuccess>
-export type UnFollowType = ReturnType<typeof actions.unfollowSuccess>
-export type SetUsersType = ReturnType<typeof actions.setUsers>
-export type CurrentPageType = ReturnType<typeof actions.setCurrentPage>
-export type TotalCountType = ReturnType<typeof actions.setTotalCount>
-export type ToggleIsFetchingType = ReturnType<typeof actions.toggleIsFetching>
-export type ToggleIsFollowingProgressType = ReturnType<typeof actions.toggleIsFollowingProgress>
-
 let initialState: UsersStateType = {
   users: [],
   pageSize: 25,
@@ -178,7 +170,7 @@ const followUnfollowFlow = async (
   dispatch: Dispatch<ActionsTypes>,
   userId: number,
   apiMethod: (userId: number | null) => Promise<AxiosResponse<any>>,
-  actionCreator: (userId: number) => FollowType | UnFollowType) => {
+  actionCreator: (userId: number) => ActionsTypes) => {
 
   dispatch(actions.toggleIsFollowingProgress(true, userId));
   let response = await apiMethod(userId)

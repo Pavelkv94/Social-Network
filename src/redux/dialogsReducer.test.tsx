@@ -1,4 +1,4 @@
-import { dialogsReducer, DialogsStateType, sendMessageCreator } from "./dialogsReducer";
+import { actions, dialogsReducer, DialogsStateType } from "./dialogsReducer";
 
 
 let state: DialogsStateType;
@@ -25,7 +25,7 @@ beforeEach(() => {
 })
 
 test('test dialogsReducer', () => {
-    let action = sendMessageCreator('newMessage')
+    let action = actions.sendMessageCreator('newMessage')
     let newState = dialogsReducer(state, action)
     expect(newState.messagesData.length).toBe(7)
 });

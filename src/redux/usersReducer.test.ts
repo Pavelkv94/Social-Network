@@ -1,4 +1,4 @@
-import { UsersStateType } from "./usersReducer"
+import { actions, UsersStateType } from "./usersReducer"
 
 let state: UsersStateType
 
@@ -13,8 +13,8 @@ beforeEach(() => {
   }
 })
 
-test('test addPost', () => {
-  let action = addPostActionCreator('IT-KAMASUTRA.COM');
-  let newState = profileReducer(state, action)
-  expect(newState.postData.length).toBe(5)
-});
+// test('test addPost', () => {
+//   let action = actions.addPostActionCreator('IT-KAMASUTRA.COM');
+//   let newState = actions.profileReducer(state, action)
+//   expect(newState.postData.length).toBe(5)
+// });

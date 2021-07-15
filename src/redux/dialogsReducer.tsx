@@ -1,4 +1,4 @@
-import { ActionTypes } from "./redux-store";
+import { InferActionsTypes } from "./redux-store"
 
 export type UserType = {
     id: string
@@ -13,7 +13,8 @@ export type DialogsStateType = {
     messagesData: Array<UserMessageType>
 }
 
-export type SendMessageType = ReturnType<typeof sendMessageCreator>
+//export type SendMessageType = ReturnType<typeof sendMessageCreator>
+type ActionsType = InferActionsTypes<typeof actions>
 
 let initialState: DialogsStateType = {
     dialogsData: [
@@ -34,7 +35,7 @@ let initialState: DialogsStateType = {
     ],
 }
 
-export const dialogsReducer = (state: DialogsStateType = initialState, action: ActionTypes): DialogsStateType => {
+export const dialogsReducer = (state: DialogsStateType = initialState, action: ActionsType): DialogsStateType => {
 
     switch (action.type) {
         case "SOCIAL-NETWORK/DIALOGS/SEND-MESSAGE":
@@ -46,11 +47,12 @@ export const dialogsReducer = (state: DialogsStateType = initialState, action: A
         default: return state;
     }
 }
-
-//TODO----------------------создаем ACTION-CREATORS----------
-export const sendMessageCreator = (newMessageBody: string) => {
-    return {
-        type: "SOCIAL-NETWORK/DIALOGS/SEND-MESSAGE",
-        newMessageBody
-    } as const
+export const actions = {
+    //TODO----------------------создаем ACTION-CREATORS----------
+    sendMessageCreator: (newMessageBody: string) => {
+        return {
+            type: "SOCIAL-NETWORK/DIALOGS/SEND-MESSAGE",
+            newMessageBody
+        } as const
+    }
 }

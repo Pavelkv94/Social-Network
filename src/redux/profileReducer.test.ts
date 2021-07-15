@@ -1,4 +1,4 @@
-import { addPostActionCreator, profileReducer, ProfileStateType, setStatus, setUserProfile } from "./profileReducer";
+import { actions, profileReducer, ProfileStateType } from "./profileReducer";
 
 let state: ProfileStateType;
 
@@ -16,7 +16,7 @@ beforeEach(() => {
 })
 
 test('test addPost', () => {
-    let action = addPostActionCreator('IT-KAMASUTRA.COM');
+    let action = actions.addPostActionCreator('IT-KAMASUTRA.COM');
     let newState = profileReducer(state, action)
     expect(newState.postData.length).toBe(5)
 });
@@ -40,13 +40,13 @@ test('test setUser', () => {
         "userId": 123,
         "photos": { small: "", large: "" }
     }
-    let action = setUserProfile(profile)
+    let action = actions.setUserProfile(profile)
     let newState = profileReducer(state, action)
     expect(newState.profileData).toBe(profile)
 });
 
 test('test setStatus', () => {
-    let action = setStatus('IT-KAMASUTRA.COM');
+    let action = actions.setStatus('IT-KAMASUTRA.COM');
     let newState = profileReducer(state, action)
     expect(newState.status).toBe('IT-KAMASUTRA.COM')
 });

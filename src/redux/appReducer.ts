@@ -1,16 +1,16 @@
 import { Dispatch } from "redux";
 import { getAuthUserDataThunkCreator } from "./authReducer";
-import { ActionTypes, ThunkType } from "./redux-store";
+import { InferActionsTypes } from "./redux-store";
 
 let initialState = {
     initialized: false
 }
 export type InitialAuthType = typeof initialState;
 
-export type InitializedSuccessType = ReturnType<typeof initializedSuccess>
+// export type InitializedSuccessType = ReturnType<typeof actions.initializedSuccess>
+type ActionsType = InferActionsTypes<typeof actions>
 
-
-export const appReducer = (state: InitialAuthType = initialState, action: ActionTypes): InitialAuthType => {
+export const appReducer = (state: InitialAuthType = initialState, action: ActionsType): InitialAuthType => {
     switch (action.type) {
         case "SOCIAL-NETWORK/APP/SET-INITIALIZED":
             return {
@@ -21,16 +21,19 @@ export const appReducer = (state: InitialAuthType = initialState, action: Action
     }
 }
 
-export const initializedSuccess = () => ({
-    type: "SOCIAL-NETWORK/APP/SET-INITIALIZED"
-} as const)
+export const actions = {
+    initializedSuccess: () => ({
+        type: "SOCIAL-NETWORK/APP/SET-INITIALIZED"
+    } as const)
+}
 
-export const initializeApp = (): ThunkType => (dispatch: Dispatch<ActionTypes>) => {
+
+export const initializeApp = () => (dispatch: Dispatch<ActionsType>) => {
     //@ts-ignore  //!<<<<=================================================== 
     let promise = dispatch(getAuthUserDataThunkCreator());
 
     Promise.all([promise]).then(() => {
-        dispatch(initializedSuccess());
+        dispatch(actions.initializedSuccess());
     })
 
 }

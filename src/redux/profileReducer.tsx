@@ -1,8 +1,9 @@
 import { Dispatch } from "redux";
-import { stopSubmit } from "redux-form";
+import { FormAction, stopSubmit } from "redux-form";
 import { ResultCodeENum } from "../api/api";
 import { profileAPI } from "../api/profile-api";
-import { ActionTypes, ThunkType } from "./redux-store";
+import { BaseThunkType, InferActionsTypes } from "./redux-store";
+
 export type ContactsType = {
     "facebook": string | null
     "website": string | null
@@ -37,10 +38,8 @@ export type ProfileStateType = {
     profileData: ProfileDataType
     status: string
 }
-export type AddPostActionType = ReturnType<typeof addPostActionCreator>
-export type SetUserProfileType = ReturnType<typeof setUserProfile>
-export type SetStatusType = ReturnType<typeof setStatus>
-export type SavePhotosType = ReturnType<typeof savePhotoAC>
+type ActionsType = InferActionsTypes<typeof actions>
+type ThunkType = BaseThunkType<ActionsType | FormAction>
 
 let initialState: ProfileStateType = {
     postData: [
@@ -53,7 +52,7 @@ let initialState: ProfileStateType = {
     status: "",
 }
 
-export const profileReducer = (state: ProfileStateType = initialState, action: ActionTypes): ProfileStateType => {
+export const profileReducer = (state: ProfileStateType = initialState, action: ActionsType): ProfileStateType => {
     switch (action.type) {
         case "SOCIAL-NETWORK/PROFILE/ADD-POST":
             let newPost: PostDataType = {
@@ -85,32 +84,34 @@ export const profileReducer = (state: ProfileStateType = initialState, action: A
         default: return state;
     }
 }
+export const actions = {
+    //------------------- создаем ACTION - CREATORS----------
+    addPostActionCreator: (newPostText: string) => {
+        return {
+            type: "SOCIAL-NETWORK/PROFILE/ADD-POST",
+            postMessage: newPostText
+        } as const
+    },
+    setUserProfile: (profile: ProfileDataType) => {
+        return {
+            type: "SOCIAL-NETWORK/PROFILE/SET-USER-PROFILE",
+            profile,
+        } as const
+    },
+    setStatus: (status: string) => {
+        return {
+            type: "SOCIAL-NETWORK/PROFILE/SET-STATUS",
+            status,
+        } as const
+    },
+    savePhotoAC: (photos: PhotosType) => {
+        return {
+            type: "SOCIAL-NETWORK/PROFILE/SAVE-PHOTO",
+            photos
+        } as const
+    }
+}
 
-//TODO----------------------создаем ACTION-CREATORS----------
-export const addPostActionCreator = (newPostText: string) => {
-    return {
-        type: "SOCIAL-NETWORK/PROFILE/ADD-POST",
-        postMessage: newPostText
-    } as const
-}
-export const setUserProfile = (profile: ProfileDataType) => {
-    return {
-        type: "SOCIAL-NETWORK/PROFILE/SET-USER-PROFILE",
-        profile,
-    } as const
-}
-export const setStatus = (status: string) => {
-    return {
-        type: "SOCIAL-NETWORK/PROFILE/SET-STATUS",
-        status,
-    } as const
-}
-export const savePhotoAC = (photos: PhotosType) => {
-    return {
-        type: "SOCIAL-NETWORK/PROFILE/SAVE-PHOTO",
-        photos
-    } as const
-}
 
 
 
@@ -119,20 +120,20 @@ export const savePhotoAC = (photos: PhotosType) => {
 export const getUserProfileThunkCreator = (userId: number | null) =>
     async (dispatch: Dispatch) => {
         let response = await profileAPI.getProfile(userId)
-        dispatch(setUserProfile(response.data));
+        dispatch(actions.setUserProfile(response.data));
     }
 export const getUserStatus = (userId: number | null): ThunkType =>
-    async (dispatch: Dispatch<ActionTypes>) => {
+    async (dispatch: Dispatch<ActionsType>) => {
         let response = await profileAPI.getStatus(userId)
-        dispatch(setStatus(response.data));
+        dispatch(actions.setStatus(response.data));
     }
 
 export const updateUserStatus = (status: string): ThunkType =>
-    async (dispatch: Dispatch<ActionTypes>) => {
+    async (dispatch: Dispatch<ActionsType>) => {
         try {
             let response = await profileAPI.updateStatus(status)
             if (response.data.resultCode === ResultCodeENum.Success) {
-                dispatch(setStatus(status));
+                dispatch(actions.setStatus(status));
             }
         }
         //!test
@@ -142,15 +143,15 @@ export const updateUserStatus = (status: string): ThunkType =>
     }
 
 export const savePhotoTC = (file: File): ThunkType =>
-    async (dispatch: Dispatch<ActionTypes>) => {
+    async (dispatch: Dispatch<ActionsType>) => {
         let response = await profileAPI.savePhoto(file)
         if (response.data.resultCode === ResultCodeENum.Success) {
-            dispatch(savePhotoAC(response.data.data.photos));
+            dispatch(actions.savePhotoAC(response.data.data.photos));
         }
     }
 
 export const saveProfileTC = (profile: ProfileDataType): ThunkType =>
-    async (dispatch: Dispatch<ActionTypes>, getState) => {
+    async (dispatch: Dispatch<ActionsType>, getState) => {
         const userId = getState().auth.id
         let response = await profileAPI.saveProfile(profile)
         debugger
@@ -158,6 +159,7 @@ export const saveProfileTC = (profile: ProfileDataType): ThunkType =>
             //@ts-ignore            //!<========================================
             dispatch(getUserProfileThunkCreator(userId))
         } else {
+            //@ts-ignore
             dispatch(stopSubmit("edit-profile", { _error: response.data.messages[0] }));
             return Promise.reject(response.data.messages[0]);
         }
