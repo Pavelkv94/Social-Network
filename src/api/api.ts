@@ -5,7 +5,7 @@ import { UserType } from "../redux/dialogsReducer";
 export const instance = axios.create({
     withCredentials: true,
     baseURL: "https://social-network.samuraijs.com/api/1.0/",
-    headers: { "API-KEY": "a75ca69e-11c9-4fb1-b265-ac7ff31550a1" }
+    headers: { "API-KEY": "22fb0358-8da6-4e56-907c-49cc186ecf5f" }
 });
 //авторизация
 export enum ResultCodeENum {

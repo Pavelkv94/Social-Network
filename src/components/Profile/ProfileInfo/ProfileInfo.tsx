@@ -24,7 +24,7 @@ export function ProfileInfo(props: PropsType) {
   const onMainPhotoSelected = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length) {
       props.savePhoto(e.target.files[0]);
-  }
+    }
   }
 
 
@@ -72,9 +72,7 @@ type ProfilerDataType = {
 
 export const ProfileData = ({ profile, isOwner, goToEditMode }: any) => {
   return (<div>
-    {!isOwner && <div><button onClick={goToEditMode}
-      disabled//!--------------------------------------------------------------------
-    >edit</button></div>}
+    {!isOwner && <div><button onClick={goToEditMode} >edit</button></div>}
     <div>
       <b>Full name</b>: {profile.fullName}
     </div>
