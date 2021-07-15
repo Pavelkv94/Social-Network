@@ -1,6 +1,7 @@
 import { Dispatch } from "redux";
 import { stopSubmit } from "redux-form";
-import { profileAPI, ResultCodeENum, usersAPI } from "../api/api";
+import { ResultCodeENum } from "../api/api";
+import { profileAPI } from "../api/profile-api";
 import { ActionTypes, ThunkType } from "./redux-store";
 export type ContactsType = {
     "facebook": string | null
@@ -119,7 +120,6 @@ export const getUserProfileThunkCreator = (userId: number | null) =>
     async (dispatch: Dispatch) => {
         let response = await profileAPI.getProfile(userId)
         dispatch(setUserProfile(response.data));
-        debugger
     }
 export const getUserStatus = (userId: number | null): ThunkType =>
     async (dispatch: Dispatch<ActionTypes>) => {

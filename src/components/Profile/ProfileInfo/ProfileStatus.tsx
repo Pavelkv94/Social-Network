@@ -1,6 +1,5 @@
-import axios from 'axios';
 import React, { ChangeEvent, useEffect, useState } from 'react';
-import { profileAPI } from '../../../api/api';
+
 
 type ProfileStatusType = {
     status: string

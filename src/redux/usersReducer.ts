@@ -1,15 +1,16 @@
 import { updateObjectInArray } from './../utils/helpers/objects-helpers';
 import { AxiosResponse } from "axios";
 import { Dispatch } from "react";
-import { ResultCodeENum, usersAPI } from "../api/api";
+import { ResultCodeENum } from "../api/api";
 import { BaseThunkType, InferActionsTypes } from './redux-store';
+import { usersAPI } from '../api/users-api';
 export type LocationType = {
   city: string;
   country: string;
 };
 export type PhotosType = {
-  small: string | null
-  large: string | null
+  small: string
+  large: string
 }
 export type UserOfSearchType = {
   id: number;

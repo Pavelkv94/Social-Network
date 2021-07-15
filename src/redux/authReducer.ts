@@ -1,6 +1,8 @@
 import { Dispatch } from "react";
 import { stopSubmit } from "redux-form";
-import { authAPI, ResultCodeENum, securityAPI } from "../api/api";
+import { ResultCodeENum } from "../api/api";
+import { authAPI } from "../api/auth-api";
+import { securityAPI } from "../api/security-api";
 import { ActionTypes, ThunkType } from "./redux-store";
 
 

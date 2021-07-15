@@ -17,9 +17,9 @@ type PropsType = {
 
 export function ProfileInfo(props: PropsType) {
   let [editMode, setEditMode] = useState<boolean>(false);
-  
+
   if (!props.profile) { return <Preloader /> }
-  // console.log(props)
+
 
   const onMainPhotoSelected = (e: any) => {
     if (e.target.files.length) {
@@ -72,7 +72,7 @@ type ProfilerDataType = {
 
 export const ProfileData = ({ profile, isOwner, goToEditMode }: any) => {
   return (<div>
-    {!isOwner && <div><button onClick={goToEditMode} 
+    {!isOwner && <div><button onClick={goToEditMode}
     disabled//!--------------------------------------------------------------------
     >edit</button></div>}
     <div>
