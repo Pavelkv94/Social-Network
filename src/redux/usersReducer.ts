@@ -1,7 +1,7 @@
 import { updateObjectInArray } from './../utils/helpers/objects-helpers';
 import { AxiosResponse } from "axios";
 import { Dispatch } from "react";
-import { ResultCodeENum } from "../api/api";
+import { APIResponseType, ResultCodeENum } from "../api/api";
 import { BaseThunkType, InferActionsTypes } from './redux-store';
 import { usersAPI } from '../api/users-api';
 export type LocationType = {
@@ -169,11 +169,13 @@ export const getUsersThunkCreator = (page: number, pageSize: number): ThunkType 
 const followUnfollowFlow = async (
   dispatch: Dispatch<ActionsTypes>,
   userId: number,
-  apiMethod: (userId: number | null) => Promise<AxiosResponse<any>>,
+  apiMethod: (userId: number | null) => Promise<AxiosResponse<APIResponseType>>,
   actionCreator: (userId: number) => ActionsTypes) => {
 
   dispatch(actions.toggleIsFollowingProgress(true, userId));
+
   let response = await apiMethod(userId)
+  
   if (response.data.resultCode === ResultCodeENum.Success) {
     dispatch(actionCreator(userId));
   }
@@ -186,7 +188,7 @@ export const followThunkCreator = (userId: number): ThunkType => {
     let apiMethod = usersAPI.getFollow.bind(usersAPI);
     let actionCreator = actions.followSuccess;
 
-    followUnfollowFlow(dispatch, userId, apiMethod, actionCreator)
+    await followUnfollowFlow(dispatch, userId, apiMethod, actionCreator)
   }
 }
 
@@ -196,6 +198,6 @@ export const unFollowThunkCreator = (userId: number): ThunkType => {
     let apiMethod = usersAPI.getUnFollow.bind(usersAPI);
     let actionCreator = actions.unfollowSuccess;
 
-    followUnfollowFlow(dispatch, userId, apiMethod, actionCreator)
+    await followUnfollowFlow(dispatch, userId, apiMethod, actionCreator)
   }
 }
