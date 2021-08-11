@@ -27,7 +27,7 @@ export type UsersStateType = {
   currentPage: number
   isFetching: boolean
   followingInProgress: Array<number | null>
-  filter: { term: string }
+  filter: { term: string, friend: null | boolean }
 };
 export type FilterType = typeof initialState.filter
 type ActionsTypes = InferActionsTypes<typeof actions>
@@ -41,7 +41,8 @@ let initialState: UsersStateType = {
   isFetching: false,
   followingInProgress: [],
   filter: {
-    term: " "
+    term: "",
+    friend: null
   }
 };
 
@@ -128,10 +129,10 @@ export const actions = {
     } as const;
   },
   //фильтр
-  setFilter: (term: string) => {
+  setFilter: (filter: FilterType) => {
     return {
       type: "SOCIAL-NETWORK/USERS/SET-FILTER",
-      payload: { term },
+      payload: filter,
     } as const;
   },
   //установить текущую страницу
@@ -167,14 +168,14 @@ export const actions = {
 
 //todo Создаем ThunkCreator
 
-export const getUsersThunkCreator = (page: number, pageSize: number, term: string): ThunkType => {
+export const getUsersThunkCreator = (page: number, pageSize: number, filter: FilterType): ThunkType => {
   //через замыкание
   return async (dispatch: Dispatch<ActionsTypes>) => {
     dispatch(actions.toggleIsFetching(true));
     dispatch(actions.setCurrentPage(page));
-    dispatch(actions.setFilter(term))
+    dispatch(actions.setFilter(filter))
 
-    let data = await usersAPI.getUsers(page, pageSize, term)
+    let data = await usersAPI.getUsers(page, pageSize, filter.term, filter.friend)
     dispatch(actions.toggleIsFetching(false));
     dispatch(actions.setUsers(data.items));
     dispatch(actions.setTotalCount(data.totalCount));

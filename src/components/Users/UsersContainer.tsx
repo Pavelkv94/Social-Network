@@ -30,7 +30,7 @@ type UsersAPIType = {
     users: UsersOfSearchType
     isFetching: boolean
     followingProgress: Array<number | null>
-    getUsersThunkCreator: (currentPage: number, pageSize: number, term: string) => void
+    getUsersThunkCreator: (currentPage: number, pageSize: number, filter: FilterType) => void
     followThunkCreator: (userId: number) => void
     unFollowThunkCreator: (userId: number) => void
 
@@ -39,18 +39,18 @@ export class UsersAPiComponent extends React.Component<UsersAPIType>{
 
     componentDidMount() {
 
-        this.props.getUsersThunkCreator(this.props.currentPage, this.props.pageSize, "");
+        this.props.getUsersThunkCreator(this.props.currentPage, this.props.pageSize, this.props.filter);
     }
 
     onPageChanged = (pageNumber: number) => {
         const { pageSize, filter } = this.props
-        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize, filter.term);
+        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize, filter);
     };
 
     onFilterChanged = (filter: FilterType) => {
         const { pageSize } = this.props
         //Для того чтобы при введении нового значения поиска сбрасывалась пагинация currentpage ставим 1
-        this.props.getUsersThunkCreator(1, pageSize, filter.term);
+        this.props.getUsersThunkCreator(1, pageSize, filter);
     }
 
     render() {
