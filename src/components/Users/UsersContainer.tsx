@@ -2,7 +2,8 @@ import { connect } from 'react-redux';
 import { ReduxStateType } from '../../redux/redux-store';
 import {
     UsersOfSearchType, getUsersThunkCreator, followThunkCreator,
-    unFollowThunkCreator
+    unFollowThunkCreator,
+    FilterType
 } from '../../redux/usersReducer';
 import React from 'react';
 import { Users } from './Users';
@@ -27,7 +28,7 @@ type UsersAPIType = {
     users: UsersOfSearchType
     isFetching: boolean
     followingProgress: Array<number | null>
-    getUsersThunkCreator: (currentPage: number, pageSize: number) => void
+    getUsersThunkCreator: (currentPage: number, pageSize: number, term: string) => void
     followThunkCreator: (userId: number) => void
     unFollowThunkCreator: (userId: number) => void
 
@@ -36,12 +37,17 @@ export class UsersAPiComponent extends React.Component<UsersAPIType>{
 
     componentDidMount() {
 
-        this.props.getUsersThunkCreator(this.props.currentPage, this.props.pageSize);
+        this.props.getUsersThunkCreator(this.props.currentPage, this.props.pageSize, "");
     }
 
     onPageChanged = (pageNumber: number) => {
-        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize);
+        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize, "");
     };
+
+    onFilterChanged = (filter: FilterType) => {
+        const { pageSize, currentPage } = this.props
+        this.props.getUsersThunkCreator(currentPage, pageSize, filter.term);
+    }
 
     render() {
 
@@ -51,6 +57,7 @@ export class UsersAPiComponent extends React.Component<UsersAPIType>{
                 pageSize={this.props.pageSize}
                 currentPage={this.props.currentPage}
                 onPageChanged={this.onPageChanged}
+                onFilterChanged={this.onFilterChanged}
                 users={this.props.users}
                 followingProgress={this.props.followingProgress}
                 followThunkCreator={this.props.followThunkCreator}

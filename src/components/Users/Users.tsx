@@ -1,7 +1,8 @@
-import { UsersOfSearchType } from '../../redux/usersReducer';
+import { FilterType, UsersOfSearchType } from '../../redux/usersReducer';
 import style from './Users.module.css'
 import { Paginator } from './Paginator'
 import { User } from './User/User';
+import { UsersSearchForm } from './UsersSearchForm';
 
 type UsersType = {
     totalUsersCount: number
@@ -9,6 +10,7 @@ type UsersType = {
     currentPage: number
     users: UsersOfSearchType
     followingProgress: Array<number | null>
+    onFilterChanged: (filter: FilterType) => void
     onPageChanged: (pageNumber: number) => void
     followThunkCreator: (userId: number) => void
     unFollowThunkCreator: (userId: number) => void
@@ -16,6 +18,7 @@ type UsersType = {
 }
 export function Users(props: UsersType) {
     return <div className={style.container}>
+        <UsersSearchForm onFilterChanged = {props.onFilterChanged}/>
         <Paginator
             currentPage={props.currentPage}
             pageSize={props.pageSize}
@@ -33,10 +36,4 @@ export function Users(props: UsersType) {
         }
     </div>
 }
-
-
-
-
-
-
 

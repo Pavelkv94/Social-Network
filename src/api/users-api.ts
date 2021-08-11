@@ -4,8 +4,8 @@ import { instance, GetItemsType, APIResponseType } from "./api"
 
 
 export const usersAPI = {
-    getUsers(currentPage: number = 1, pageSize: number = 10) {
-        return instance.get<GetItemsType>(`users?page=${currentPage}&count=${pageSize}`
+    getUsers(currentPage: number = 1, pageSize: number = 10, term:string = "") {
+        return instance.get<GetItemsType>(`users?page=${currentPage}&count=${pageSize}&term=${term}`
         ).then((response: AxiosResponse<any>) => response.data)
     },
     getFollow(userId: number | null) {

@@ -27,8 +27,9 @@ export type UsersStateType = {
   currentPage: number
   isFetching: boolean
   followingInProgress: Array<number | null>
+  filter: { term: string }
 };
-
+export type FilterType = typeof initialState.filter
 type ActionsTypes = InferActionsTypes<typeof actions>
 type ThunkType = BaseThunkType<ActionsTypes>
 
@@ -38,7 +39,10 @@ let initialState: UsersStateType = {
   totalUsersCount: 5,
   currentPage: 1,
   isFetching: false,
-  followingInProgress: []
+  followingInProgress: [],
+  filter: {
+    term: " "
+  }
 };
 
 export const usersReducer = (
@@ -74,6 +78,9 @@ export const usersReducer = (
 
     case "SOCIAL-NETWORK/USERS/SET-USERS": {
       return { ...state, users: action.users };
+    };
+    case "SOCIAL-NETWORK/USERS/SET-FILTER": {
+      return { ...state, filter: action.payload };
     };
     case "SOCIAL-NETWORK/USERS/SET-CURRENT-PAGE": {
       return { ...state, currentPage: action.currentPage };
@@ -120,6 +127,13 @@ export const actions = {
       users: users,
     } as const;
   },
+  //фильтр
+  setFilter: (term: string) => {
+    return {
+      type: "SOCIAL-NETWORK/USERS/SET-FILTER",
+      payload: { term },
+    } as const;
+  },
   //установить текущую страницу
   setCurrentPage: (currentPage: number) => {
     return {
@@ -153,13 +167,14 @@ export const actions = {
 
 //todo Создаем ThunkCreator
 
-export const getUsersThunkCreator = (page: number, pageSize: number): ThunkType => {
+export const getUsersThunkCreator = (page: number, pageSize: number, term: string): ThunkType => {
   //через замыкание
   return async (dispatch: Dispatch<ActionsTypes>) => {
     dispatch(actions.toggleIsFetching(true));
     dispatch(actions.setCurrentPage(page));
+    dispatch(actions.setFilter(term))
 
-    let data = await usersAPI.getUsers(page, pageSize)
+    let data = await usersAPI.getUsers(page, pageSize, term)
     dispatch(actions.toggleIsFetching(false));
     dispatch(actions.setUsers(data.items));
     dispatch(actions.setTotalCount(data.totalCount));
@@ -175,7 +190,7 @@ const followUnfollowFlow = async (
   dispatch(actions.toggleIsFollowingProgress(true, userId));
 
   let response = await apiMethod(userId)
-  
+
   if (response.data.resultCode === ResultCodeENum.Success) {
     dispatch(actionCreator(userId));
   }
