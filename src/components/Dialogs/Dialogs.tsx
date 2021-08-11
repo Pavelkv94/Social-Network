@@ -20,7 +20,7 @@ type NewMessageType = {
 }
 
 
-export function Dialogs(props: DialogsType) {
+export const Dialogs = React.memo((props: DialogsType) => {
     const dialogsElements = props.dialogsData.map(d => <DialogItem name={d.name} id={d.id} key={d.id} />);
     const messageElements = props.messagesData.map(m => <Message mes={m.message} key={m.id} />);
 
@@ -44,9 +44,10 @@ export function Dialogs(props: DialogsType) {
 
         </div>
     )
-}
+})
 const maxLength100 = maxLengthCreator(100);
-const AddMessageForm = (props: InjectedFormProps<NewMessageType>) => {
+
+const AddMessageForm = React.memo((props: InjectedFormProps<NewMessageType>) => {
     return (
         <form onSubmit={props.handleSubmit}>
             <div>
@@ -60,6 +61,6 @@ const AddMessageForm = (props: InjectedFormProps<NewMessageType>) => {
             <div><button>Send</button></div>
         </form>
     )
-}
+})
 
 const AddMessageFormRedux = reduxForm<NewMessageType>({ form: "dialogAddMessageForm" })(AddMessageForm)

@@ -1,10 +1,11 @@
+import React from "react"
 
 
 
-export function Music(props: any) {
+export const Music = React.memo((props: any) => {
     return (
         <div>
             Music
         </div>
     )
-}
+})

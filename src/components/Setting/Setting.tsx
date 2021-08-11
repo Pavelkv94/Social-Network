@@ -1,10 +1,10 @@
-import { ChangeEventHandler } from "react"
+import React from "react"
 
 type SettingProps = {
     savePhoto: (file: any) => void
 }
 
-export function Setting(props: any) {
+export const Setting = React.memo((props: any) => {
     // debugger
     // const onMainPhotoSelected = (e:any) => {
     //     if (e.target.files.length) {
@@ -19,4 +19,4 @@ export function Setting(props: any) {
 
         </div>
     )
-}
+})

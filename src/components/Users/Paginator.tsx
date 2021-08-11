@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import style from './Users.module.css'
 
 type PaginatorType = {
@@ -8,7 +8,7 @@ type PaginatorType = {
     onPageChanged: (pageNumber: number) => void
 }
 
-export function Paginator(props: PaginatorType) {
+export const Paginator = React.memo((props: PaginatorType) => {
     let pagesCount = Math.ceil(props.totalItemsCount / props.pageSize);
     let pages = [];
     for (let i = 1; i <= pagesCount; i++) {
@@ -36,7 +36,7 @@ export function Paginator(props: PaginatorType) {
             <button onClick={() => { setPortionNumber(portionNumber + 1) }}>NEXT</button>}
 
     </div>)
-}
+})
 
 
 

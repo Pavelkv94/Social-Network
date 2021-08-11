@@ -1,8 +1,9 @@
+import React from 'react';
 import { NavLink } from 'react-router-dom';
 import hed from './Header.module.css';
 import { HeaderPropsType } from './HeaderContainer';
 
-export function Header(props: HeaderPropsType) {
+export const Header = React.memo((props: HeaderPropsType) => {
     return (
         <header className={hed.header}>
             <img src="https://i.ibb.co/yV486Q1/logo.png" alt="Logo" />
@@ -14,6 +15,6 @@ export function Header(props: HeaderPropsType) {
                     <NavLink to='/login'>Login</NavLink>}
             </div>
         </header>)
-}
+})
 
 

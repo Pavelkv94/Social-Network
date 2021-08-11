@@ -1,8 +1,8 @@
-import { ContactsType } from "../../../../redux/profileReducer"
+import React from "react"
 
 
-export const Contacts = ({ contactTitle, contactValue }: any) => {
+export const Contacts = React.memo(({ contactTitle, contactValue }: any) => {
     return (<div>
-<b>{contactTitle}</b> : {contactValue}
+        <b>{contactTitle}</b> : {contactValue}
     </div>)
-}
+})

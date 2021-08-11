@@ -1,9 +1,10 @@
+import React from "react"
 
 
-export function News(props: any) {
+export const News = React.memo((props: any) => {
     return (
         <div>
             News
         </div>
     )
-}
+})

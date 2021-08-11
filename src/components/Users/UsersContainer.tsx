@@ -9,7 +9,7 @@ import React from 'react';
 import { Users } from './Users';
 import { Preloader } from '../common/Preloader/Preloader';
 import { compose } from 'redux';
-import { getCurrentPage, getFollowingInProgress, getIsFetching, getPageSize, getTotalUserCount, getUsers } from '../../redux/usersSelectors';
+import { getCurrentPage, getFollowingInProgress, getIsFetching, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
 
 
 type MapStateToPropsType = {
@@ -19,9 +19,11 @@ type MapStateToPropsType = {
     currentPage: number
     isFetching: boolean
     followingProgress: Array<number | null>
+    filter: FilterType
 }
 
 type UsersAPIType = {
+    filter: FilterType
     totalUsersCount: number
     pageSize: number
     currentPage: number
@@ -41,12 +43,14 @@ export class UsersAPiComponent extends React.Component<UsersAPIType>{
     }
 
     onPageChanged = (pageNumber: number) => {
-        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize, "");
+        const { pageSize, filter } = this.props
+        this.props.getUsersThunkCreator(pageNumber, this.props.pageSize, filter.term);
     };
 
     onFilterChanged = (filter: FilterType) => {
-        const { pageSize, currentPage } = this.props
-        this.props.getUsersThunkCreator(currentPage, pageSize, filter.term);
+        const { pageSize } = this.props
+        //Для того чтобы при введении нового значения поиска сбрасывалась пагинация currentpage ставим 1
+        this.props.getUsersThunkCreator(1, pageSize, filter.term);
     }
 
     render() {
@@ -87,7 +91,8 @@ let mapStateToProps = (state: ReduxStateType): MapStateToPropsType => {
         totalUsersCount: getTotalUserCount(state),
         currentPage: getCurrentPage(state),
         isFetching: getIsFetching(state),
-        followingProgress: getFollowingInProgress(state)
+        followingProgress: getFollowingInProgress(state),
+        filter: getUsersFilter(state)
     }
 };
 

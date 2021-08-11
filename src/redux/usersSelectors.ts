@@ -20,6 +20,9 @@ export const getIsFetching = (state: ReduxStateType) => {
 export const getFollowingInProgress = (state: ReduxStateType) => {
     return state.usersPage.followingInProgress;
 }
+export const getUsersFilter = (state: ReduxStateType) => {
+    return state.usersPage.filter
+}
 
 //@ts-ignore
 //todo используем reselect-----------------

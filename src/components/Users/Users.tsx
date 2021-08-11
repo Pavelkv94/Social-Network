@@ -3,6 +3,7 @@ import style from './Users.module.css'
 import { Paginator } from './Paginator'
 import { User } from './User/User';
 import { UsersSearchForm } from './UsersSearchForm';
+import React from 'react';
 
 type UsersType = {
     totalUsersCount: number
@@ -16,9 +17,9 @@ type UsersType = {
     unFollowThunkCreator: (userId: number) => void
 
 }
-export function Users(props: UsersType) {
+export const Users = React.memo((props: UsersType) => {
     return <div className={style.container}>
-        <UsersSearchForm onFilterChanged = {props.onFilterChanged}/>
+        <UsersSearchForm onFilterChanged={props.onFilterChanged} />
         <Paginator
             currentPage={props.currentPage}
             pageSize={props.pageSize}
@@ -35,5 +36,5 @@ export function Users(props: UsersType) {
             )
         }
     </div>
-}
+})
 

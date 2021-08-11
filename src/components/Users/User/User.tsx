@@ -2,6 +2,7 @@ import { UserOfSearchType } from '../../../redux/usersReducer';
 import profileLogo from '../../../assets/images/profileLogo.png'
 import style from './User.module.css'
 import { NavLink } from 'react-router-dom';
+import React from 'react';
 
 
 type UserPropsType = {
@@ -11,7 +12,7 @@ type UserPropsType = {
     unFollowThunkCreator: (userId: number) => void
 
 }
-export function User(props: UserPropsType) {
+export const User = React.memo((props: UserPropsType) => {
 
     let u = props.user;
     return (<div key={u.id} className={style.userInfo}>
@@ -48,7 +49,7 @@ export function User(props: UserPropsType) {
             </span>
         </span>
     </div>)
-}
+})
 
 
 

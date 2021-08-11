@@ -1,8 +1,9 @@
+import React from "react"
 import { reduxForm } from "redux-form"
 import { CreateField, Input, Textarea } from './../../../common/FormsControl/FormControl'
 import style from './../../../common/FormsControl/FormControl.module.css'
 
-const ProfileDataForm = ({ profile, handleSubmit, error }: any) => {
+const ProfileDataForm = React.memo(({ profile, handleSubmit, error }: any) => {
     return <form onSubmit={handleSubmit}>
         <div><button>save</button></div>
         {error && <div className={style.formSummaryError}>
@@ -34,6 +35,6 @@ const ProfileDataForm = ({ profile, handleSubmit, error }: any) => {
             })}
         </div>
     </form>
-}
+})
 
 export const ProfileReduxDataForm = reduxForm<any>({ form: 'edit-profile' })(ProfileDataForm)

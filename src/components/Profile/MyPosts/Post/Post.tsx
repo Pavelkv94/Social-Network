@@ -1,3 +1,4 @@
+import React from 'react'
 import post from './Post.module.css'
 
 
@@ -5,10 +6,10 @@ export type PostType1 = {
     message: string
     src: string
     likeCount: string
-    
+
 }
 
-export function Post(props: PostType1) {
+export const Post = React.memo((props: PostType1) => {
     return (
 
         <div className={post.item}>
@@ -20,4 +21,4 @@ export function Post(props: PostType1) {
 
 
     )
-}
+})

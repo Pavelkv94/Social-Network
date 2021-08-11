@@ -1,3 +1,4 @@
+import React from 'react';
 import { ProfileDataType } from '../../redux/profileReducer';
 import { MyPostsContainer } from './MyPosts/MyPostsContainer';
 import { ProfileInfo } from './ProfileInfo/ProfileInfo';
@@ -12,7 +13,7 @@ export type ProfileType = {
   saveProfile: (formData: ProfileDataType) => any
 }
 
-export function Profile(props: ProfileType) {
+export const Profile = React.memo((props: ProfileType) => {
 
 
   return (
@@ -28,4 +29,4 @@ export function Profile(props: ProfileType) {
       <MyPostsContainer />
     </div>
   )
-}
+})
