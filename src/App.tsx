@@ -12,10 +12,11 @@ import { initializeApp } from './redux/appReducer'
 import { compose } from 'redux';
 import { store, ReduxStateType } from './redux/redux-store';
 import { Preloader } from './components/common/Preloader/Preloader';
+import { UsersPage } from './components/Users/UsersContainer';
 
 
 const DialogsContainer = React.lazy(() => import('./components/Dialogs/DialogsContainer'));
-const UsersContainer = React.lazy(() => import('./components/Users/UsersContainer'));
+//const UsersContainer = React.lazy(() => import('./components/Users/UsersContainer'));
 const ProfileContainer = React.lazy(() => import('./components/Profile/ProfileContainer'));
 
 
@@ -62,7 +63,7 @@ class App extends React.Component<AppPropsType> {
             } path="/profile/:userId?" />
             <Route render={() => <News />} path="/news" />
             <Route render={() => <Music />} path="/music" />
-            <Route render={() => { return <React.Suspense fallback={<Preloader />}> <UsersContainer /></React.Suspense> }
+            <Route render={() => { return <React.Suspense fallback={<Preloader />}> <UsersPage /></React.Suspense> }
             } path="/users" />
             <Route render={() => <SettingContainer />} path="/setting" />
             <Route render={() => <Login />} path="/login" />
