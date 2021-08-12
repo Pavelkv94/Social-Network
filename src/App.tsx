@@ -6,7 +6,7 @@ import { Music } from './components/Music/Music';
 import { News } from './components/News/News';
 import { SettingContainer } from './components/Setting/SettingContainer';
 import HeaderContainer from './components/Header/HeaderContainer';
-import Login from './components/Login/Login';
+import { Login } from './components/Login/Login';
 import { connect, Provider } from 'react-redux';
 import { initializeApp } from './redux/appReducer'
 import { compose } from 'redux';
@@ -27,7 +27,7 @@ type AppPropsType = {
 
 class App extends React.Component<AppPropsType> {
 
-  catchError = (reason:any, promise:any) => {
+  catchError = (reason: any, promise: any) => {
     alert("Error")
     console.log(reason)
   }
