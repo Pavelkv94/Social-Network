@@ -6,6 +6,7 @@ import { UsersSearchForm } from './UsersSearchForm';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPage, getFollowingInProgress, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
+import { useHistory } from 'react-router-dom';
 
 type UsersType = {
 
@@ -20,6 +21,14 @@ export const Users = React.memo((props: UsersType) => {
     const filter = useSelector(getUsersFilter)
 
     const dispatch = useDispatch();
+    const history = useHistory();
+
+    useEffect(() => {
+        history.push({
+            pathname: "/users",
+            search: `?term=${filter.term}&friend=${filter.friend}`
+        })
+    }, [filter])
 
     useEffect(() => {
         dispatch(getUsersThunkCreator(currentPage, pageSize, filter))
