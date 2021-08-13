@@ -1,21 +1,17 @@
-.header {
-  grid-area: h;
-  background-color: rgba(0, 0, 0, 0.815);
+.titleContainer {
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.header img {
-  width: 60px;
-  border-radius: 60% 0 60% 0;
+.letter {
+  color: rgb(160, 246, 210);
 }
 
 .title {
   color: rgb(255, 255, 255);
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  font-size: 24px;
-  padding: 15px;
-  align-items: center;
-  margin-left: 10px;
+  font-size: 40px;
 }
 
 .title:hover {

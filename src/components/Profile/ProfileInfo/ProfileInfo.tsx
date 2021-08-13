@@ -42,7 +42,6 @@ export function ProfileInfo(props: PropsType) {
 
   return (
     <div className={p.content}>
-      <img src="https://demo.qodeinteractive.com/central/wp-content/uploads/2013/05/header.jpg" alt="Background" />
       <ProfileStatus status={props.status} updateStatus={props.updateStatus} />
       <img
         src={props.profile.photos.large

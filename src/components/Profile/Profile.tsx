@@ -2,7 +2,7 @@ import React from 'react';
 import { ProfileDataType } from '../../redux/profileReducer';
 import { MyPostsContainer } from './MyPosts/MyPostsContainer';
 import { ProfileInfo } from './ProfileInfo/ProfileInfo';
-
+import t from "./../../assets/LogoLibrary/facebook_profile_image.png"
 export type ProfileType = {
   profile: ProfileDataType | null
   isOwner: boolean
@@ -14,7 +14,6 @@ export type ProfileType = {
 }
 
 export const Profile = React.memo((props: ProfileType) => {
-
 
   return (
     <div className="container">

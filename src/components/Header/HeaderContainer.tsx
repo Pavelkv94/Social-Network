@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { Header } from './Header';
+import { AppHeader } from './Header';
 import { logout } from '../../redux/authReducer'
 import { ReduxStateType } from '../../redux/redux-store';
 
@@ -8,11 +8,13 @@ export type HeaderPropsType = {
     isAuth: boolean
     email: string | null
     logout: () => void
+    collapsed: boolean
+    callback: () => void
 }
 class HeaderContainer extends React.Component<HeaderPropsType>  {
 
     render() {
-        return <Header {...this.props} />
+        return <AppHeader {...this.props} />
     }
 }
 const mapStateToProps = (state: ReduxStateType) => ({

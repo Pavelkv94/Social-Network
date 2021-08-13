@@ -3,7 +3,8 @@ import profileLogo from '../../../assets/images/profileLogo.png'
 import style from './User.module.css'
 import { NavLink } from 'react-router-dom';
 import React from 'react';
-
+import { Avatar } from 'antd';
+import { UserOutlined } from '@ant-design/icons';
 
 type UserPropsType = {
     user: UserOfSearchType
@@ -19,7 +20,12 @@ export const User = React.memo((props: UserPropsType) => {
         <span>
             <div>
                 <NavLink to={`/profile/${u.id}`}>
-                    <img src={u.photos.small != null ? u.photos.small : profileLogo} alt="avatar" className={style.userLogo} />
+                    {u.photos.small != null
+                        ? <Avatar size={128} src={u.photos.small} />
+                        // <img src={u.photos.small} alt="avatar" className={style.userLogo} />
+                        : <Avatar size={128} icon={<UserOutlined />} />}
+
+                    {/* <img src={u.photos.small != null ? u.photos.small : profileLogo} alt="avatar" className={style.userLogo} /> */}
                 </NavLink>
             </div>
             <div>
