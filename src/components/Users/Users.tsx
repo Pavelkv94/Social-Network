@@ -7,6 +7,7 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPage, getFollowingInProgress, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
 import { useHistory } from 'react-router-dom';
+import * as queryString from 'querystring'
 
 type UsersType = {
 
@@ -21,18 +22,42 @@ export const Users = React.memo((props: UsersType) => {
     const filter = useSelector(getUsersFilter)
 
     const dispatch = useDispatch();
+    //используем хистори для синхронизации url
     const history = useHistory();
-
+//!--------------------------------------------------------------------------------------------------------------------
+    //!_-сначала при рендере загружаются пустые фильтры, потом срабатывают ЮЗэфекты, и мы распарсиваем строку
+    //! находим значения и отправляем асинхронную санку в бизнес   dispatch(getUsersThunkCreator(actualPage, pageSize, actualFilter))
+    //!- но мы достаем пустой фильтр, ----
+    //этот ЮЗэффект на основе адреса синхронизирует данные
     useEffect(() => {
+        //достаем из url строку
+        const search = history.location.search;
+        //распарсим ее с помощью библиотеки query-string
+        const parsed = queryString.parse(search.substr(1)) as { term: string, page: string, friend: string }
+
+        //Актуальные значения
+        let actualPage = currentPage;
+        let actualFilter = filter;
+
+        //если мы не вводили фильтр то берутся значения по умолчанию из bll иначу берем акруальные значения
+        if (!!parsed.page) actualPage = +parsed.page
+        if (!!parsed.term) actualFilter = { ...actualFilter, term: parsed.term as string }
+        if (!!parsed.friend) actualFilter = { ...actualFilter, friend: parsed.friend === "null" ? null : parsed.friend === "true" ? true : false }
+
+        dispatch(getUsersThunkCreator(actualPage, pageSize, actualFilter))
+    }, [])
+//!-- можно сделать проверку если пустой фильтр то вторую синхронизацию мы не делаем.
+//!-- но в бизнес мы задиспатчили актуальыне значения, раз они там актуальные то они придут снова сюда через юзСелектор и синхронизаторы опять запустятся
+    //этот ЮЗэффект синхронизирует адрес
+    useEffect(() => {
+        //синхронизируем url
         history.push({
             pathname: "/users",
-            search: `?term=${filter.term}&friend=${filter.friend}`
+            search: `?term=${filter.term}&friend=${filter.friend}&page=${currentPage}`
         })
-    }, [filter])
+    }, [filter, currentPage])
+   //!--------------------------------------------------------------------------------------------------------------------
 
-    useEffect(() => {
-        dispatch(getUsersThunkCreator(currentPage, pageSize, filter))
-    }, [])
 
     const onPageChanged = (pageNumber: number) => {
         dispatch(getUsersThunkCreator(pageNumber, pageSize, filter))

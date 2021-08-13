@@ -1,6 +1,8 @@
 import { Field, Form, Formik } from "formik";
 import React from "react";
+import { useSelector } from "react-redux";
 import { FilterType } from "../../redux/usersReducer";
+import { getUsersFilter } from "../../redux/usersSelectors";
 
 type PropsType = {
     onFilterChanged: (filter: FilterType) => void
@@ -10,6 +12,9 @@ type FormType = {
     friend: "true" | "false" | "null"
 }
 export const UsersSearchForm: React.FC<PropsType> = React.memo((props) => {
+
+    const filter = useSelector(getUsersFilter)
+
 
     const submit = (values: FormType, { setSubmitting }: { setSubmitting: (isSubmitting: boolean) => void }) => {
         const filter: FilterType = {
@@ -28,7 +33,8 @@ export const UsersSearchForm: React.FC<PropsType> = React.memo((props) => {
     return (<div>
 
         <Formik
-            initialValues={{ term: '', friend: "null" }}
+            enableReinitialize
+            initialValues={{ term: filter.term, friend: String(filter.friend) as "true" | "false" | "null" }}
             validate={usersSearchFormValidate}
             onSubmit={submit}
         >
