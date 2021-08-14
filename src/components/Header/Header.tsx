@@ -33,7 +33,7 @@ export const AppHeader = React.memo((props: HeaderPropsType) => {
                 <Col span={2}></Col>
                 <Col span={10} className={s.titleContainer}>
                     <span>
-
+                        {/* <img src="https://i.ibb.co/yV486Q1/logo.png" alt="" width="60px" /> */}
                         <h1 className={s.title}><span className={s.letter}>F</span>ree<span className={s.letter}>L</span>and</h1>
                     </span>
                 </Col>

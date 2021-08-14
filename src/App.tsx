@@ -109,10 +109,11 @@ class App extends React.Component<AppPropsType> {
           <Content
             className="site-layout-background"
             style={{
-              margin: '24px 16px',
               padding: 24,
               minHeight: 280,
+               //backgroundColor: "#a4d3ff"
             }}
+
           >
             <Switch>
               <Route exact path="/" render={() => { return <React.Suspense fallback={<Preloader />}> <ProfileContainer /></React.Suspense> }

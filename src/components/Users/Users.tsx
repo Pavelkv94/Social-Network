@@ -5,7 +5,7 @@ import { User } from './User/User';
 import { UsersSearchForm } from './UsersSearchForm';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { getCurrentPage, getFollowingInProgress, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
+import { getCurrentPage, getFollowingInProgress, getIsFetching, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
 import { useHistory } from 'react-router-dom';
 import * as queryString from 'querystring'
 
@@ -20,11 +20,12 @@ export const Users = React.memo((props: UsersType) => {
     const users = useSelector(getUsers)
     const followingProgress = useSelector(getFollowingInProgress)
     const filter = useSelector(getUsersFilter)
+    const isFetching = useSelector(getIsFetching)
 
     const dispatch = useDispatch();
     //используем хистори для синхронизации url
     const history = useHistory();
-//!--------------------------------------------------------------------------------------------------------------------
+    //!--------------------------------------------------------------------------------------------------------------------
     //!_-сначала при рендере загружаются пустые фильтры, потом срабатывают ЮЗэфекты, и мы распарсиваем строку
     //! находим значения и отправляем асинхронную санку в бизнес   dispatch(getUsersThunkCreator(actualPage, pageSize, actualFilter))
     //!- но мы достаем пустой фильтр, ----
@@ -46,8 +47,8 @@ export const Users = React.memo((props: UsersType) => {
 
         dispatch(getUsersThunkCreator(actualPage, pageSize, actualFilter))
     }, [])
-//!-- можно сделать проверку если пустой фильтр то вторую синхронизацию мы не делаем.
-//!-- но в бизнес мы задиспатчили актуальыне значения, раз они там актуальные то они придут снова сюда через юзСелектор и синхронизаторы опять запустятся
+    //!-- можно сделать проверку если пустой фильтр то вторую синхронизацию мы не делаем.
+    //!-- но в бизнес мы задиспатчили актуальыне значения, раз они там актуальные то они придут снова сюда через юзСелектор и синхронизаторы опять запустятся
     //этот ЮЗэффект синхронизирует адрес
     useEffect(() => {
         //синхронизируем url
@@ -56,7 +57,7 @@ export const Users = React.memo((props: UsersType) => {
             search: `?term=${filter.term}&friend=${filter.friend}&page=${currentPage}`
         })
     }, [filter, currentPage])
-   //!--------------------------------------------------------------------------------------------------------------------
+    //!--------------------------------------------------------------------------------------------------------------------
 
 
     const onPageChanged = (pageNumber: number) => {
@@ -74,22 +75,27 @@ export const Users = React.memo((props: UsersType) => {
     }
 
     return <div className={style.container}>
-        <UsersSearchForm onFilterChanged={onFilterChanged} />
-        <Paginator
-            currentPage={currentPage}
-            pageSize={pageSize}
-            totalItemsCount={totalUsersCount}
-            onPageChanged={onPageChanged} />
-        {
-            users.map(u => <User
-                key={u.id}
-                user={u}
-                followingProgress={followingProgress}
-                followThunkCreator={follow}
-                unFollowThunkCreator={unfollow}
-            />
-            )
-        }
+        {isFetching ? <div></div> :
+            <div>
+                <UsersSearchForm onFilterChanged={onFilterChanged} />
+                <Paginator
+                    currentPage={currentPage}
+                    pageSize={pageSize}
+                    totalItemsCount={totalUsersCount}
+                    onPageChanged={onPageChanged} />
+                {
+                    users.map(u => <User
+                        key={u.id}
+                        user={u}
+                        followingProgress={followingProgress}
+                        followThunkCreator={follow}
+                        unFollowThunkCreator={unfollow}
+                    />
+                    )
+                }
+            </div>}
+
+
     </div>
 })
 

@@ -1,7 +1,51 @@
 .content {
-    /* grid-area: c;
-    background-color: cornflowerblue; */
-  }
-  .content img {
-    width: 100%;
-  }
+  display: flex;
+  flex-direction: row;
+  padding: 20px;
+  justify-content: space-around;
+}
+
+.card {
+  width: 25vw;
+  background-color: #d3eaff;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 16px;
+  color: #001529;
+}
+
+.name {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.avatar {}
+
+.profilePhoto {}
+
+.profileInfo {
+  font-size: 20px;
+}
+
+.statusTitle {
+  opacity: 0.7;
+}
+
+.status {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 16px;
+}
+
+.user {
+  margin: 10px;
+}
+
+.user:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.titlePeople {
+  font-size: 18px;
+  color: #001529;
+}
