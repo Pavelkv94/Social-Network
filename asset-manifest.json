@@ -1,24 +1,36 @@
 {
   "files": {
-    "main.css": "/Social-Network/static/css/main.e17a472c.chunk.css",
-    "main.js": "/Social-Network/static/js/main.fc201683.chunk.js",
-    "main.js.map": "/Social-Network/static/js/main.fc201683.chunk.js.map",
-    "runtime-main.js": "/Social-Network/static/js/runtime-main.b54ac26e.js",
-    "runtime-main.js.map": "/Social-Network/static/js/runtime-main.b54ac26e.js.map",
-    "static/js/2.da3cef38.chunk.js": "/Social-Network/static/js/2.da3cef38.chunk.js",
-    "static/js/2.da3cef38.chunk.js.map": "/Social-Network/static/js/2.da3cef38.chunk.js.map",
-    "static/js/3.dd105a51.chunk.js": "/Social-Network/static/js/3.dd105a51.chunk.js",
-    "static/js/3.dd105a51.chunk.js.map": "/Social-Network/static/js/3.dd105a51.chunk.js.map",
+    "main.css": "/Social-Network/static/css/main.c4d77faf.chunk.css",
+    "main.js": "/Social-Network/static/js/main.c348b859.chunk.js",
+    "main.js.map": "/Social-Network/static/js/main.c348b859.chunk.js.map",
+    "runtime-main.js": "/Social-Network/static/js/runtime-main.135a6a48.js",
+    "runtime-main.js.map": "/Social-Network/static/js/runtime-main.135a6a48.js.map",
+    "static/css/2.97a13557.chunk.css": "/Social-Network/static/css/2.97a13557.chunk.css",
+    "static/js/2.1f3baf5b.chunk.js": "/Social-Network/static/js/2.1f3baf5b.chunk.js",
+    "static/js/2.1f3baf5b.chunk.js.map": "/Social-Network/static/js/2.1f3baf5b.chunk.js.map",
+    "static/css/3.58328105.chunk.css": "/Social-Network/static/css/3.58328105.chunk.css",
+    "static/js/3.153a76a4.chunk.js": "/Social-Network/static/js/3.153a76a4.chunk.js",
+    "static/js/3.153a76a4.chunk.js.map": "/Social-Network/static/js/3.153a76a4.chunk.js.map",
+    "static/js/4.d02a715a.chunk.js": "/Social-Network/static/js/4.d02a715a.chunk.js",
+    "static/js/4.d02a715a.chunk.js.map": "/Social-Network/static/js/4.d02a715a.chunk.js.map",
+    "static/css/5.c3465ef4.chunk.css": "/Social-Network/static/css/5.c3465ef4.chunk.css",
+    "static/js/5.de7d51c2.chunk.js": "/Social-Network/static/js/5.de7d51c2.chunk.js",
+    "static/js/5.de7d51c2.chunk.js.map": "/Social-Network/static/js/5.de7d51c2.chunk.js.map",
+    "static/js/6.f2e41cc5.chunk.js": "/Social-Network/static/js/6.f2e41cc5.chunk.js",
+    "static/js/6.f2e41cc5.chunk.js.map": "/Social-Network/static/js/6.f2e41cc5.chunk.js.map",
     "index.html": "/Social-Network/index.html",
-    "static/css/main.e17a472c.chunk.css.map": "/Social-Network/static/css/main.e17a472c.chunk.css.map",
-    "static/js/2.da3cef38.chunk.js.LICENSE.txt": "/Social-Network/static/js/2.da3cef38.chunk.js.LICENSE.txt",
-    "static/js/main.fc201683.chunk.js.LICENSE.txt": "/Social-Network/static/js/main.fc201683.chunk.js.LICENSE.txt",
-    "static/media/preloader.448c49bf.svg": "/Social-Network/static/media/preloader.448c49bf.svg"
+    "static/css/2.97a13557.chunk.css.map": "/Social-Network/static/css/2.97a13557.chunk.css.map",
+    "static/css/3.58328105.chunk.css.map": "/Social-Network/static/css/3.58328105.chunk.css.map",
+    "static/css/5.c3465ef4.chunk.css.map": "/Social-Network/static/css/5.c3465ef4.chunk.css.map",
+    "static/css/main.c4d77faf.chunk.css.map": "/Social-Network/static/css/main.c4d77faf.chunk.css.map",
+    "static/js/2.1f3baf5b.chunk.js.LICENSE.txt": "/Social-Network/static/js/2.1f3baf5b.chunk.js.LICENSE.txt",
+    "static/js/main.c348b859.chunk.js.LICENSE.txt": "/Social-Network/static/js/main.c348b859.chunk.js.LICENSE.txt"
   },
   "entrypoints": [
-    "static/js/runtime-main.b54ac26e.js",
-    "static/js/2.da3cef38.chunk.js",
-    "static/css/main.e17a472c.chunk.css",
-    "static/js/main.fc201683.chunk.js"
+    "static/js/runtime-main.135a6a48.js",
+    "static/css/2.97a13557.chunk.css",
+    "static/js/2.1f3baf5b.chunk.js",
+    "static/css/main.c4d77faf.chunk.css",
+    "static/js/main.c348b859.chunk.js"
   ]
 }
