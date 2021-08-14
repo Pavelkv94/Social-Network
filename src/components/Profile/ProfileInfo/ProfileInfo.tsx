@@ -15,6 +15,7 @@ import { Avatar, Image } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { NavLink } from 'react-router-dom';
 import { Input } from 'antd';
+import { colorArray } from '../../Users/User/User';
 
 
 
@@ -111,7 +112,7 @@ export function ProfileInfo(props: PropsType) {
           ]}
         >
           <span className={p.titlePeople}>Maybe you know them:</span>
-          {users.map((u) => <NavLink to={`/profile/${u.id}`}><div className={p.user}><Avatar icon={<UserOutlined />} src={u.photos.small} /> {u.name}</div></NavLink>)}
+          {users.map((u) => <NavLink to={`/profile/${u.id}`}><div className={p.user}><Avatar icon={<UserOutlined />} src={u.photos.small} style={{ backgroundColor: colorArray[Math.floor(Math.random() * 10)] }} /> {u.name}</div></NavLink>)}
 
         </Card>
       </div>

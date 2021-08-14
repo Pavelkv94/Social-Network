@@ -35,7 +35,7 @@ type ThunkType = BaseThunkType<ActionsTypes>
 
 let initialState: UsersStateType = {
   users: [],
-  pageSize: 25,
+  pageSize: 50,
   totalUsersCount: 5,
   currentPage: 1,
   isFetching: false,

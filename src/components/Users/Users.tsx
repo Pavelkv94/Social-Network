@@ -83,16 +83,17 @@ export const Users = React.memo((props: UsersType) => {
                     pageSize={pageSize}
                     totalItemsCount={totalUsersCount}
                     onPageChanged={onPageChanged} />
-                {
-                    users.map(u => <User
-                        key={u.id}
-                        user={u}
-                        followingProgress={followingProgress}
-                        followThunkCreator={follow}
-                        unFollowThunkCreator={unfollow}
-                    />
-                    )
-                }
+                <div className={style.usersGrid}>
+                    {
+                        users.map(u => <User
+                            key={u.id}
+                            user={u}
+                            followingProgress={followingProgress}
+                            followThunkCreator={follow}
+                            unFollowThunkCreator={unfollow}
+                        />
+                        )
+                    }</div>
             </div>}
 
 

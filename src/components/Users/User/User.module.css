@@ -1,6 +1,16 @@
 .userInfo {
     padding: 10px;
+    margin: 40px;
+    box-shadow: 0px 0px 2px black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    width: 200px;
+    min-height: 250px;
+    background-color: rgb(224, 224, 224);
 }
+
 .userLogo {
     width: 80px;
     height: 80px;
