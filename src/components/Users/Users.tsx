@@ -8,6 +8,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPage, getFollowingInProgress, getIsFetching, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
 import { useHistory } from 'react-router-dom';
 import * as queryString from 'querystring'
+import { Pagination } from 'antd';
+
 
 type UsersType = {
 
@@ -77,12 +79,25 @@ export const Users = React.memo((props: UsersType) => {
     return <div className={style.container}>
         {isFetching ? <div></div> :
             <div>
-                <UsersSearchForm onFilterChanged={onFilterChanged} />
-                <Paginator
+                <div className={style.topBlock}>
+                    <UsersSearchForm onFilterChanged={onFilterChanged} />
+
+                    <Pagination
+                        className={style.paginator}
+                        defaultCurrent={currentPage}
+                        total={totalUsersCount}
+                        onChange={onPageChanged}
+                        showSizeChanger={false}
+                    />
+                </div>
+
+
+                {/* <Paginator
                     currentPage={currentPage}
                     pageSize={pageSize}
                     totalItemsCount={totalUsersCount}
-                    onPageChanged={onPageChanged} />
+                    onPageChanged={onPageChanged} /> */}
+
                 <div className={style.usersGrid}>
                     {
                         users.map(u => <User

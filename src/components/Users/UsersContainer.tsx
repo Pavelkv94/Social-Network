@@ -12,7 +12,6 @@ export const UsersPage: React.FC<UsersPagePropsType> = (props) => {
     const isFetching = useSelector(getIsFetching)
 
     return <>
-        <h2>Samurais</h2>
         {isFetching ? <Preloader /> : null}
         <Users />
     </>
