@@ -7,7 +7,7 @@ import { getIsFetching } from '../../redux/usersSelectors';
 type UsersPagePropsType = {
 
 }
-export const UsersPage: React.FC<UsersPagePropsType> = (props) => {
+const UsersPage: React.FC<UsersPagePropsType> = (props) => {
 
     const isFetching = useSelector(getIsFetching)
 
@@ -17,7 +17,7 @@ export const UsersPage: React.FC<UsersPagePropsType> = (props) => {
     </>
 }
 
-
+export default UsersPage
 
 
 //! классовая компонента

@@ -12,24 +12,14 @@ import { initializeApp } from './redux/appReducer'
 import { compose } from 'redux';
 import { store, ReduxStateType } from './redux/redux-store';
 import { Preloader } from './components/common/Preloader/Preloader';
-import { UsersPage } from './components/Users/UsersContainer';
-
-
 import { Layout, Menu } from 'antd';
-import {
-  UserOutlined,
-  MessageOutlined,
-  UsergroupDeleteOutlined,
-  NotificationOutlined,
-  HeartOutlined,
-} from '@ant-design/icons';
 import { Navbar } from './components/Navbar/Navbar';
 
-const { Header, Sider, Content } = Layout;
+const { Sider, Content } = Layout;
 
 
-const DialogsContainer = React.lazy(() => import('./components/Dialogs/DialogsContainer'));
-//const UsersContainer = React.lazy(() => import('./components/Users/UsersContainer'));
+const Dialogs = React.lazy(() => import('./components/Dialogs/Dialogs'));
+const UsersPage = React.lazy(() => import('./components/Users/UsersContainer'));
 const ProfileContainer = React.lazy(() => import('./components/Profile/ProfileContainer'));
 
 
@@ -101,7 +91,7 @@ class App extends React.Component<AppPropsType> {
             <Switch>
               <Route exact path="/" render={() => { return <React.Suspense fallback={<Preloader />}> <ProfileContainer /></React.Suspense> }
               } />
-              <Route render={() => { return <React.Suspense fallback={<Preloader />}><DialogsContainer /></React.Suspense> }
+              <Route render={() => { return <React.Suspense fallback={<Preloader />}><Dialogs /></React.Suspense> }
               } path="/dialogs" />
               <Route render={() => { return <React.Suspense fallback={<Preloader />}> <ProfileContainer /></React.Suspense> }
               } path="/profile/:userId?" />
