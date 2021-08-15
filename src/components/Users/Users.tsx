@@ -6,9 +6,10 @@ import { UsersSearchForm } from './UsersSearchForm';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPage, getFollowingInProgress, getIsFetching, getPageSize, getTotalUserCount, getUsers, getUsersFilter } from '../../redux/usersSelectors';
-import { useHistory } from 'react-router-dom';
+import { Redirect, useHistory } from 'react-router-dom';
 import * as queryString from 'querystring'
 import { Pagination } from 'antd';
+import { ReduxStateType } from '../../redux/redux-store';
 
 
 type UsersType = {
@@ -23,6 +24,8 @@ export const Users = React.memo((props: UsersType) => {
     const followingProgress = useSelector(getFollowingInProgress)
     const filter = useSelector(getUsersFilter)
     const isFetching = useSelector(getIsFetching)
+
+    const isAuth = useSelector<ReduxStateType, boolean>(state => state.auth.isAuth)
 
     const dispatch = useDispatch();
     //используем хистори для синхронизации url
@@ -76,6 +79,9 @@ export const Users = React.memo((props: UsersType) => {
         dispatch(unFollowThunkCreator(userId))
     }
 
+    if (!isAuth) {
+        return <Redirect to="/login" />
+    }
     return <div className={style.container}>
         {isFetching ? <div></div> :
             <div>

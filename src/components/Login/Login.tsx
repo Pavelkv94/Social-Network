@@ -15,7 +15,6 @@ type LoginFormOwnProps = {
 
 const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnProps> & LoginFormOwnProps>
     = ({ handleSubmit, error, captchaUrl }) => {
-        console.log(captchaUrl)
         return (
             <form onSubmit={handleSubmit}>
                 {CreateField("Email", 'email', [requiredField], Input)}
@@ -31,7 +30,7 @@ const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnPro
                 </div>
                 }
                 <div>
-                    <button>Login</button>
+                    <button >Login</button>
                 </div>
             </form>
         )
@@ -40,11 +39,11 @@ const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnPro
 const LoginReduxForm = reduxForm<LoginFormValuesType, LoginFormOwnProps>({ form: 'login' })(LoginForm)
 
 // type MapStatePropsType = {
-    // captchaUrl: string | null
-    // isAuth: boolean
+// captchaUrl: string | null
+// isAuth: boolean
 // }
 // type MapDispatchPropsType = {
-    //login: (email: string, password: string, rememberMe: boolean, captcha: string) => void
+//login: (email: string, password: string, rememberMe: boolean, captcha: string) => void
 // }
 
 export type LoginFormValuesType = {

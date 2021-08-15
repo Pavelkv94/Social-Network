@@ -1,6 +1,9 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+import { Redirect } from 'react-router-dom';
 import { Field, InjectedFormProps, reduxForm } from 'redux-form';
 import { UserMessageType, UserType } from '../../redux/dialogsReducer';
+import { ReduxStateType } from '../../redux/redux-store';
 import { maxLengthCreator, requiredField } from '../../utils/validators/validators';
 import { Textarea } from '../common/FormsControl/FormControl';
 import { DialogItem } from './DialogItems/DialogItem';
@@ -23,7 +26,11 @@ type NewMessageType = {
 export const Dialogs = React.memo((props: DialogsType) => {
     const dialogsElements = props.dialogsData.map(d => <DialogItem name={d.name} id={d.id} key={d.id} />);
     const messageElements = props.messagesData.map(m => <Message mes={m.message} key={m.id} />);
+    const isAuth = useSelector<ReduxStateType, boolean>(state => state.auth.isAuth)
 
+    if (!isAuth) {
+        return <Redirect to="/login" />
+    }
     //todo если мы не залогинены то редирект происходит на страницу логина
     //if (!props.isAuth) return <Redirect to={'/login'} />
 

@@ -1,8 +1,10 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+import { Redirect } from 'react-router-dom';
 import { ProfileDataType } from '../../redux/profileReducer';
+import { ReduxStateType } from '../../redux/redux-store';
 import { MyPostsContainer } from './MyPosts/MyPostsContainer';
 import { ProfileInfo } from './ProfileInfo/ProfileInfo';
-import t from "./../../assets/LogoLibrary/facebook_profile_image.png"
 export type ProfileType = {
   profile: ProfileDataType | null
   isOwner: boolean
@@ -15,6 +17,11 @@ export type ProfileType = {
 
 export const Profile = React.memo((props: ProfileType) => {
 
+  const isAuth = useSelector<ReduxStateType, boolean>(state => state.auth.isAuth)
+
+  if (!isAuth) {
+    return <Redirect to="/login" />
+  }
   return (
     <div className="container">
       <ProfileInfo
@@ -26,7 +33,8 @@ export const Profile = React.memo((props: ProfileType) => {
         isOwner={props.isOwner}
       />
       <hr />
-      <MyPostsContainer />
+      {!props.isOwner ? <MyPostsContainer /> : <div style={{ fontSize: "24px", textDecoration: "underline", opacity: "0.8" }}>There are no posts yet...</div>}
+
     </div>
   )
 })

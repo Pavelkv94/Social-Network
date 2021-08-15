@@ -53,6 +53,8 @@ export const MyPosts = React.memo((props: MyPostType) => {
         <div className={mypost.block}>
             <h3>My posts</h3>
             <div className={mypost.post}>
+                <h3>Wow, I liked this video so much! I learned a lot! Animation with Javascript, accessing html elements by class name and looping over them, animation delay and nth-child different timings
+                    Thanks! Keep doing an amazing work 😄</h3>
                 <iframe
                     width="560"
                     height="315"
@@ -61,11 +63,10 @@ export const MyPosts = React.memo((props: MyPostType) => {
                     title="YouTube video player"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 ></iframe>
-                <h3>Wow, I liked this video so much! I learned a lot! Animation with Javascript, accessing html elements by class name and looping over them, animation delay and nth-child different timings
-                    Thanks! Keep doing an amazing work 😄</h3>
+
                 <br />
                 <AddNewPostFormRedux onSubmit={addPost} />
-                <div style={{padding:"20px"}}>{postElement}</div>
+                <div style={{ padding: "20px" }}>{postElement}</div>
 
 
             </div>

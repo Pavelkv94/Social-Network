@@ -2,7 +2,6 @@ import React from 'react';
 import { HashRouter, Route, withRouter, Switch, NavLink } from 'react-router-dom';
 import './App.css';
 import 'antd/dist/antd.css';
-import { Navbar } from './components/Navbar/Navbar';
 import { Music } from './components/Music/Music';
 import { News } from './components/News/News';
 import { SettingContainer } from './components/Setting/SettingContainer';
@@ -14,7 +13,7 @@ import { compose } from 'redux';
 import { store, ReduxStateType } from './redux/redux-store';
 import { Preloader } from './components/common/Preloader/Preloader';
 import { UsersPage } from './components/Users/UsersContainer';
-import { Avatar } from 'antd';
+
 
 import { Layout, Menu } from 'antd';
 import {
@@ -24,6 +23,7 @@ import {
   NotificationOutlined,
   HeartOutlined,
 } from '@ant-design/icons';
+import { Navbar } from './components/Navbar/Navbar';
 
 const { Header, Sider, Content } = Layout;
 
@@ -77,24 +77,7 @@ class App extends React.Component<AppPropsType> {
       <Layout>
         <Sider trigger={null} collapsible collapsed={this.state.collapsed} >
 
-          <Menu theme="dark" mode="inline" defaultSelectedKeys={['1']}>
-            <Menu.Item key="1" icon={<UserOutlined />}>
-              <NavLink to="/profile" > Profile</NavLink>
-            </Menu.Item>
-            <Menu.Item key="2" icon={<MessageOutlined />}>
-              <NavLink to="/dialogs" >Messages</NavLink>
-            </Menu.Item>
-            <Menu.Item key="3" icon={<UsergroupDeleteOutlined />}>
-              <NavLink to="/users" >People</NavLink>
-            </Menu.Item>
-            <Menu.Item key="4" icon={<NotificationOutlined />}>
-              <NavLink to="/news" >News</NavLink>
-            </Menu.Item>
-            <Menu.Item key="5" icon={<HeartOutlined />}>
-              <NavLink to="/music" >Music</NavLink>
-            </Menu.Item>
-
-          </Menu>
+          <Navbar />
         </Sider>
         <Layout className="site-layout">
           <HeaderContainer collapsed={this.state.collapsed} callback={this.toggle} />
@@ -111,7 +94,7 @@ class App extends React.Component<AppPropsType> {
             style={{
               padding: 24,
               minHeight: 280,
-               //backgroundColor: "#a4d3ff"
+              //backgroundColor: "#a4d3ff"
             }}
 
           >
