@@ -1,8 +1,28 @@
 .block {
-  color: green;
-  padding: 15px;
+  padding: 10px;
+  width: 60vw;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
 .area {
   width: 300px;
   height: 150px;
+}
+
+.textArea {
+  width: 100%;
+  min-height: 100px;
+}
+
+.post {
+  font-family: 'Ubuntu', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  background-color: rgb(231, 235, 255);
+  border-radius: 15px;
+  padding: 10px;
 }

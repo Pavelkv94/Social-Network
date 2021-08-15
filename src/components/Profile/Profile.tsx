@@ -25,6 +25,7 @@ export const Profile = React.memo((props: ProfileType) => {
         saveProfile={props.saveProfile}
         isOwner={props.isOwner}
       />
+      <hr />
       <MyPostsContainer />
     </div>
   )
