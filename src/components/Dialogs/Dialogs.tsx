@@ -20,7 +20,6 @@ const Dialogs: React.FC<DialogsType> = React.memo((props) => {
 
     return (
         <div className={d.dialogs}>
-            Dialogs
             <Chat />
         </div>
     )

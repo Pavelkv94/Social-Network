@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { ChatMessageType } from './Chat';
 import d from "./Chat.module.css"
 import { Message } from './Message';
 
@@ -8,10 +9,21 @@ type MessagesType = {
 
 
 export const Messages: React.FC<MessagesType> = React.memo((props) => {
-    const messages: any = [1,2,3,4,5,6,7,8,9];
+
+    const [messages, setMessages] = useState<ChatMessageType[]>([])
+
+    useEffect(() => {
+        const socket = new WebSocket("wss://social-network.samuraijs.com/handlers/ChatHandler.ashx");
+        socket.onmessage = function (e: MessageEvent) {
+            let newMessages = JSON.parse(e.data)
+            setMessages((prevMessages) => [...prevMessages, ...newMessages])
+        }
+    }, [])
+
+
     return (
         <div className={d.messagesContainer}>
-            {messages.map((m: any) => <Message />)}
+            {messages.map((m: ChatMessageType) => <Message message={m} key={m.userId} />)}
 
         </div>
     )

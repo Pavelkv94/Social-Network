@@ -1,4 +1,5 @@
 .messagesContainer {
     height: 400px;
     overflow: auto;
+    scroll-behavior: smooth;
 }
