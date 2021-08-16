@@ -1,58 +1,65 @@
+import { Dispatch } from "redux"
+import { chatAPI } from "../api/chat-api"
+import { ChatMessageType } from "../components/Dialogs/Chat/Chat"
 import { InferActionsTypes } from "./redux-store"
+import { ThunkType } from "./usersReducer"
 
-export type UserType = {
-    id: string
-    name: string
-}
-export type UserMessageType = {
-    id: string
-    message: string
-}
 export type DialogsStateType = {
-    dialogsData: Array<UserType>
-    messagesData: Array<UserMessageType>
+    messages: ChatMessageType[]
 }
 
 //export type SendMessageType = ReturnType<typeof sendMessageCreator>
 type ActionsType = InferActionsTypes<typeof actions>
 
 let initialState: DialogsStateType = {
-    dialogsData: [
-        { id: "1", name: "Anna" },
-        { id: "2", name: "Dimych" },
-        { id: "3", name: "Kelvin" },
-        { id: "4", name: "Eliza" },
-        { id: "5", name: "Matt" },
-        { id: "6", name: "Connor" }
-    ],
-    messagesData: [
-        { id: "1", message: "hi" },
-        { id: "2", message: "How are you?" },
-        { id: "3", message: "It's cool!!" },
-        { id: "4", message: "Nice!" },
-        { id: "5", message: " " },
-        { id: "6", message: "Im sexy" },
-    ],
+    messages: [],
+
 }
 
 export const dialogsReducer = (state: DialogsStateType = initialState, action: ActionsType): DialogsStateType => {
 
     switch (action.type) {
-        case "SOCIAL-NETWORK/DIALOGS/SEND-MESSAGE":
-            let body = action.newMessageBody;
+        case "SOCIAL-NETWORK/DIALOGS/MESSAGES-RECEIVED":
             return {
                 ...state,
-                messagesData: [...state.messagesData, { id: "7", message: body }] //используем спрэд-оператор вместо push
+                messages: [...state.messages, ...action.payload.messages]
             }
         default: return state;
     }
 }
+
+//TODO----------------------создаем ACTION-CREATORS----------
 export const actions = {
-    //TODO----------------------создаем ACTION-CREATORS----------
-    sendMessageCreator: (newMessageBody: string) => {
+
+    messagesReceived: (messages: ChatMessageType[]) => {
         return {
-            type: "SOCIAL-NETWORK/DIALOGS/SEND-MESSAGE",
-            newMessageBody
+            type: "SOCIAL-NETWORK/DIALOGS/MESSAGES-RECEIVED",
+            payload: { messages }
         } as const
     }
+}
+
+//TODO----------------------THUNK-CREATORS----------
+let _newMessageHandler: ((messages: ChatMessageType[]) => void) | null = null;
+
+const newMessageHandlerCreator = (dispatch: Dispatch) => {
+    if (_newMessageHandler !== null) {
+        return _newMessageHandler
+    }
+    _newMessageHandler = (messages: ChatMessageType[]) => {
+        dispatch(actions.messagesReceived(messages))
+    }
+    return _newMessageHandler
+}
+
+export const startMessagesListening = (): ThunkType => async (dispatch) => {
+    chatAPI.subscribe(newMessageHandlerCreator(dispatch))
+}
+
+export const stopMessagesListening = (): ThunkType => async (dispatch) => {
+    chatAPI.unSubscribe(newMessageHandlerCreator(dispatch))
+}
+
+export const sendMessage = (message: string): ThunkType => async (dispatch) => {
+    chatAPI.sendMessage(message)
 }

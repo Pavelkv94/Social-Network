@@ -1,36 +1,19 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { sendMessage } from '../../../redux/dialogsReducer';
 import d from "./Chat.module.css"
 
-
-
-type AddMessageFormType = {
-
-}
-
-
-export const AddMessageForm: React.FC<{ socket: WebSocket | null }> = React.memo(({ socket }) => {
+export const AddMessageForm: React.FC = React.memo(() => {
     const [message, setMessage] = useState("")
-    const [readyStatus, setReadyStatus] = useState<"pending" | "ready">('pending')
+    // const [readyStatus, setReadyStatus] = useState<"pending" | "ready">('pending')
 
-    useEffect(() => {
+    const dispatch = useDispatch();
 
-
-        let openHandler = () => {
-            setReadyStatus("ready")
-        }
-        socket?.addEventListener('open', openHandler)
-        //возвращаем функцию cleanup
-        return () => {
-            //делаем отписку
-            socket?.removeEventListener('open', openHandler)
-        }
-    }, [socket])
-
-    const sendMessage = () => {
+    const sendMessageHandler = () => {
         if (!message) {
             return
         }
-        socket?.send(message)
+        dispatch(sendMessage(message))
         setMessage("")
     }
     return (
@@ -40,7 +23,7 @@ export const AddMessageForm: React.FC<{ socket: WebSocket | null }> = React.memo
             </div>
 
             <div>
-                <button disabled={socket == null || readyStatus !== "ready"} onClick={sendMessage}>send</button>
+                <button disabled={false} onClick={sendMessageHandler}>send</button>
             </div>
 
 

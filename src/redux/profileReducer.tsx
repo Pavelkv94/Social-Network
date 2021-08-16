@@ -63,7 +63,7 @@ export const profileReducer = (state: ProfileStateType = initialState, action: A
             };
             return {
                 ...state,
-                postData: [newPost, ...state.postData ], //используем спрэд-оператор вместо push
+                postData: [newPost, ...state.postData], //используем спрэд-оператор вместо push
             }
         case "SOCIAL-NETWORK/PROFILE/SET-USER-PROFILE":
             return {
@@ -154,7 +154,6 @@ export const saveProfileTC = (profile: ProfileDataType): ThunkType =>
     async (dispatch: Dispatch<ActionsType>, getState) => {
         const userId = getState().auth.id
         let response = await profileAPI.saveProfile(profile)
-        debugger
         if (response.data.resultCode === 0) {
             //@ts-ignore            //!<========================================
             dispatch(getUserProfileThunkCreator(userId))

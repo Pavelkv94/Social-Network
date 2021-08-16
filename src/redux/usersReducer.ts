@@ -31,7 +31,7 @@ export type UsersStateType = {
 };
 export type FilterType = typeof initialState.filter
 type ActionsTypes = InferActionsTypes<typeof actions>
-type ThunkType = BaseThunkType<ActionsTypes>
+export type ThunkType = BaseThunkType<ActionsTypes>
 
 let initialState: UsersStateType = {
   users: [],

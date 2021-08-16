@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { startMessagesListening, stopMessagesListening } from '../../../redux/dialogsReducer';
 import { AddMessageForm } from './AddMessageForm';
 import d from "./Chat.module.css"
 import { Messages } from './Messages';
@@ -15,32 +17,15 @@ export type ChatMessageType = {
 
 
 export const Chat: React.FC<ChatType> = React.memo((props) => {
-    //создаем вебсокет(изначально пустой)
-    //const [socket, setSocket] = useState<WebSocket | null>(null)
-    let socket = new WebSocket("wss://social-network.samuraijs.com/handlers/ChatHandler.ashx")
-    //сетаем вебсокет в стейт
+
+    const dispatch = useDispatch();
+
     useEffect(() => {
-        let socket: WebSocket;
-        const closeHandler = () => {
-            setTimeout(() => {
-                createSocket();
-            }, 3000);
-
+        dispatch(startMessagesListening())
+        //Делаем отписку
+        return ()=>{
+            dispatch(stopMessagesListening())
         }
-        function createSocket() {
-            //если вебсокет уже был то перед тем как делать новйы делаем отписку(делаем cleanup)
-            if (socket !== null) {
-                //отписываемся
-                socket?.removeEventListener('close', closeHandler);
-                //закрываем вебсокет
-                socket?.close()
-            }
-            socket = new WebSocket("wss://social-network.samuraijs.com/handlers/ChatHandler.ashx")
-
-            //это событие срабатывает если сокет закрывается(падает инет) и мы можем сделать реконнект
-            socket?.addEventListener('close', closeHandler)
-        }
-        createSocket();
     }, [])
 
 
@@ -48,8 +33,8 @@ export const Chat: React.FC<ChatType> = React.memo((props) => {
 
     return (
         <div className={d.chatContainer}>
-            <Messages socket={socket} />
-            <AddMessageForm socket={socket} />
+            <Messages />
+            <AddMessageForm />
 
         </div>
     )

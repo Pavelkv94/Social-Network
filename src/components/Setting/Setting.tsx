@@ -5,7 +5,6 @@ type SettingProps = {
 }
 
 export const Setting = React.memo((props: any) => {
-    // debugger
     // const onMainPhotoSelected = (e:any) => {
     //     if (e.target.files.length) {
     //         props.savePhoto(e.target.files[0]);
