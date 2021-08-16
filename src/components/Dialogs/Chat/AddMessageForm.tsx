@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import d from "./Chat.module.css"
-import { socket } from './Messages';
+
 
 
 type AddMessageFormType = {
@@ -8,14 +8,29 @@ type AddMessageFormType = {
 }
 
 
-export const AddMessageForm: React.FC<AddMessageFormType> = React.memo((props) => {
-    let [message, setMessage] = useState("")
+export const AddMessageForm: React.FC<{ socket: WebSocket | null }> = React.memo(({ socket }) => {
+    const [message, setMessage] = useState("")
+    const [readyStatus, setReadyStatus] = useState<"pending" | "ready">('pending')
+
+    useEffect(() => {
+
+
+        let openHandler = () => {
+            setReadyStatus("ready")
+        }
+        socket?.addEventListener('open', openHandler)
+        //возвращаем функцию cleanup
+        return () => {
+            //делаем отписку
+            socket?.removeEventListener('open', openHandler)
+        }
+    }, [socket])
 
     const sendMessage = () => {
         if (!message) {
             return
         }
-        socket.send(message)
+        socket?.send(message)
         setMessage("")
     }
     return (
@@ -25,7 +40,7 @@ export const AddMessageForm: React.FC<AddMessageFormType> = React.memo((props) =
             </div>
 
             <div>
-                <button onClick={sendMessage}>send</button>
+                <button disabled={socket == null || readyStatus !== "ready"} onClick={sendMessage}>send</button>
             </div>
 
 
