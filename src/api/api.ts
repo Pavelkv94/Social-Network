@@ -1,6 +1,13 @@
 import axios from "axios";
-import { UserType } from "../redux/dialogsReducer";
 
+export type UserType = {
+    id: string
+    name: string
+}
+export type UserMessageType = {
+    id: string
+    message: string
+}
 
 export const instance = axios.create({
     withCredentials: true,

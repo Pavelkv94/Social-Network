@@ -1,7 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { Redirect } from 'react-router-dom';
-import { UserMessageType, UserType } from '../../redux/dialogsReducer';
 import { ReduxStateType } from '../../redux/redux-store';
 import { Chat } from './Chat/Chat';
 import d from "./Dialogs.module.css"

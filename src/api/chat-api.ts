@@ -34,6 +34,7 @@ function createSocket() {
 
     //это событие срабатывает если сокет закрывается(падает инет) и мы можем сделать реконнект
     socket?.addEventListener('close', closeHandler)
+    socket?.addEventListener('message', messageHandler)
 }
 
 
@@ -53,5 +54,17 @@ export const chatAPI = {
     },
     sendMessage(message: string) {
         socket?.send(message)
+    },
+    //создаем метод для создания Ws тоннеля
+    start() {
+        createSocket()
+    },
+    //создаем метод для закрытия Ws тоннеля и отписки
+    stop() {
+        subscribers = [];
+        socket?.removeEventListener('close', closeHandler);
+        socket?.removeEventListener('message', messageHandler);
+        socket?.close()
+
     }
 }
