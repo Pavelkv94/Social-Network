@@ -7,6 +7,7 @@ import { authReducer } from "./authReducer";
 import thunkMiddleware, { ThunkAction } from "redux-thunk";
 import { reducer as formReducer } from 'redux-form';
 import { appReducer } from "./appReducer";
+import chatReducer from "./chat-reducer";
 
 export type InferActionsTypes<T> = T extends { [keys: string]: (...args: any[]) => infer U } ? U : never
 
@@ -16,12 +17,13 @@ export type BaseThunkType<A extends Action = Action, R = Promise<void>> = ThunkA
 //Обьединяем наши редьюсеры
 let rootReducer = combineReducers({
     profilePage: profileReducer,
-    dialogsPage: dialogsReducer,
+    //dialogsPage: dialogsReducer,
     sidebarPage: sidebarReducer,
     usersPage: usersReducer,
     auth: authReducer,
     form: formReducer,
-    app: appReducer
+    app: appReducer,
+    chat: chatReducer
 });
 
 export type RootReducerType = typeof rootReducer;

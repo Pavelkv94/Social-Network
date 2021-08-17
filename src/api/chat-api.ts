@@ -1,8 +1,9 @@
-import { StatusType } from './../redux/dialogsReducer';
-import { ChatMessageType } from "../components/Dialogs/Chat/Chat";
 
+import { ChatMessageAPIType } from "../components/Dialogs/Chat/Chat";
 
-type MessagesReceivedSubscriberType = (messages: ChatMessageType[]) => void
+export type StatusType = 'pending' | 'ready' | 'error'
+
+type MessagesReceivedSubscriberType = (messages: ChatMessageAPIType[]) => void
 type StatusChangedSubscriberType = (status: StatusType) => void
 
 type EventsNames = 'messages-received' | 'status-changed'

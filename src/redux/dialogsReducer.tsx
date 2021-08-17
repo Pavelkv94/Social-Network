@@ -1,7 +1,6 @@
-import { message } from "antd"
 import { Dispatch } from "redux"
 import { v1 } from "uuid"
-import { chatAPI } from "../api/chat-api"
+import { chatAPI, StatusType } from "../api/chat-api"
 import { ChatMessageAPIType } from "../components/Dialogs/Chat/Chat"
 import { InferActionsTypes } from "./redux-store"
 import { ThunkType } from "./usersReducer"
@@ -15,7 +14,7 @@ export type DialogsStateType = {
 
 //export type SendMessageType = ReturnType<typeof sendMessageCreator>
 type ActionsType = InferActionsTypes<typeof actions>
-export type StatusType = 'pending' | 'ready' | 'error'
+
 let initialState: DialogsStateType = {
     messages: [],
     status: 'pending' || 'ready'
@@ -32,6 +31,7 @@ export const dialogsReducer = (state: DialogsStateType = initialState, action: A
                     //генерируем уникальные айдишники и добавляем их
                     .map(m => ({ ...m, id: v1() }))
                 ].
+                    //генерируем уникальные айдишники и добавляем их
                     //оставляем для рендера только 100 последних сообщений
                     filter((m, index, array) => index >= array.length - 100)
             }

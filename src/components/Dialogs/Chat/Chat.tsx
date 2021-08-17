@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { startMessagesListening, StatusType, stopMessagesListening } from '../../../redux/dialogsReducer';
+import { StatusType } from '../../../api/chat-api';
+import { startMessagesListening, stopMessagesListening } from '../../../redux/chat-reducer';
 import { ReduxStateType } from '../../../redux/redux-store';
 import { AddMessageForm } from './AddMessageForm';
 import d from "./Chat.module.css"
@@ -20,7 +21,7 @@ export type ChatMessageAPIType = {
 export const Chat: React.FC<ChatType> = React.memo((props) => {
 
     const dispatch = useDispatch();
-    const status = useSelector<ReduxStateType, StatusType>(state => state.dialogsPage.status)
+    const status = useSelector<ReduxStateType, StatusType>(state => state.chat.status)
 
 
     useEffect(() => {

@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { ChatMessageType } from '../../../redux/dialogsReducer';
+import { ChatMessageType } from '../../../redux/chat-reducer';
 import { ReduxStateType } from '../../../redux/redux-store';
-import { ChatMessageAPIType } from './Chat';
 import d from "./Chat.module.css"
 import { Message } from './Message';
 
 
 export const Messages: React.FC<{}> = React.memo(() => {
 
-    const messages = useSelector<ReduxStateType, ChatMessageType[]>(state => state.dialogsPage.messages)
+    const messages = useSelector<ReduxStateType, ChatMessageType[]>(state => state.chat.messages)
     //делаем перемотку скролл
     const messagesAnchorRef = useRef<HTMLDivElement>(null);
     //делаем так чтобы если мы не внизу скролла автоскролл не срабатывает
