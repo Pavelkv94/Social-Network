@@ -23,12 +23,12 @@ export const Chat: React.FC<ChatType> = React.memo((props) => {
     const dispatch = useDispatch();
     const status = useSelector<ReduxStateType, StatusType>(state => state.chat.status)
 
-
     useEffect(() => {
         dispatch(startMessagesListening())
         //Делаем отписку
         return () => {
-            dispatch(stopMessagesListening())
+            //!error не срабатывает chatAPI.stop()
+            dispatch(stopMessagesListening());
         }
     }, [])
 

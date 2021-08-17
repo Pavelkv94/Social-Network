@@ -74,9 +74,9 @@ export const startMessagesListening = (): ThunkType => async (dispatch) => {
 
 }
 export const stopMessagesListening = (): ThunkType => async (dispatch) => {
-    chatAPI.unSubscribe('messages-received', newMessageHandlerCreator(dispatch))
-    chatAPI.unSubscribe('status-changed', statusChangedHandlerCreator(dispatch))
-    chatAPI.stop()
+    chatAPI.unSubscribe('messages-received', newMessageHandlerCreator(dispatch));
+    chatAPI.unSubscribe('status-changed', statusChangedHandlerCreator(dispatch));
+    chatAPI.stop();
 }
 
 export const sendMessage = (message: string): ThunkType => async (dispatch) => {

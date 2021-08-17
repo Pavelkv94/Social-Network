@@ -14,6 +14,7 @@ import { store, ReduxStateType } from './redux/redux-store';
 import { Preloader } from './components/common/Preloader/Preloader';
 import { Layout, Menu } from 'antd';
 import { Navbar } from './components/Navbar/Navbar';
+import { Notify } from './components/common/Notify/Notify';
 
 const { Sider, Content } = Layout;
 
@@ -65,6 +66,7 @@ class App extends React.Component<AppPropsType> {
     return (
 
       <Layout>
+        <Notify />
         <Sider trigger={null} collapsible collapsed={this.state.collapsed} >
 
           <Navbar />

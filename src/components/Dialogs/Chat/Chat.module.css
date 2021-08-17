@@ -2,4 +2,16 @@
     height: 70vh;
     overflow: auto;
     scroll-behavior: smooth;
+    margin: 0;
+    margin: 10px;
+}
+
+
+.addMessage {
+    border-top: 2px solid gray;
+    padding: 10px;
+}
+
+.messagesContainer {
+    border: 1px solid red;
 }

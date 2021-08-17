@@ -12,7 +12,7 @@ export const Messages: React.FC<{}> = React.memo(() => {
     //делаем перемотку скролл
     const messagesAnchorRef = useRef<HTMLDivElement>(null);
     //делаем так чтобы если мы не внизу скролла автоскролл не срабатывает
-    const [isAutoScroll, setIsAutoScroll] = useState(false)
+    const [isAutoScroll, setIsAutoScroll] = useState(true)
     //делаем так чтобы если мы не внизу скролла автоскролл не срабатывает
     const scrollHandler = (e: React.UIEvent<HTMLDivElement, UIEvent>) => {
         const element = e.currentTarget;

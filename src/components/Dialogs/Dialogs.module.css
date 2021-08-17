@@ -1,7 +1,7 @@
 .dialogs {
-  padding: 10px;
   width: 60vw;
-
+  background-color: rgb(250, 250, 250);
   margin: 0 auto;
-  border: 1px solid red;
+  border: 2px solid gray;
+  border-radius: 5px;
 }

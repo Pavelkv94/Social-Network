@@ -20,7 +20,7 @@ export const AddMessageForm: React.FC = React.memo(() => {
         setMessage('')
     }
     return (
-        <div className={d.dialogs}>
+        <div className={d.addMessage}>
             <div>
                 <textarea onChange={(e) => { setMessage(e.currentTarget.value) }}></textarea>
             </div>
