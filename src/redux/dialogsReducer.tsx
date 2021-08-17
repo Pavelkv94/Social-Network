@@ -1,8 +1,12 @@
+import { message } from "antd"
 import { Dispatch } from "redux"
+import { v1 } from "uuid"
 import { chatAPI } from "../api/chat-api"
-import { ChatMessageType } from "../components/Dialogs/Chat/Chat"
+import { ChatMessageAPIType } from "../components/Dialogs/Chat/Chat"
 import { InferActionsTypes } from "./redux-store"
 import { ThunkType } from "./usersReducer"
+
+export type ChatMessageType = ChatMessageAPIType & { id: string }
 
 export type DialogsStateType = {
     messages: ChatMessageType[]
@@ -15,7 +19,6 @@ export type StatusType = 'pending' | 'ready' | 'error'
 let initialState: DialogsStateType = {
     messages: [],
     status: 'pending' || 'ready'
-
 }
 
 export const dialogsReducer = (state: DialogsStateType = initialState, action: ActionsType): DialogsStateType => {
@@ -24,7 +27,13 @@ export const dialogsReducer = (state: DialogsStateType = initialState, action: A
         case "SOCIAL-NETWORK/DIALOGS/MESSAGES-RECEIVED":
             return {
                 ...state,
-                messages: [...state.messages, ...action.payload.messages]
+
+                messages: [...state.messages, ...action.payload.messages
+                    //генерируем уникальные айдишники и добавляем их
+                    .map(m => ({ ...m, id: v1() }))
+                ].
+                    //оставляем для рендера только 100 последних сообщений
+                    filter((m, index, array) => index >= array.length - 100)
             }
         case "SOCIAL-NETWORK/DIALOGS/STATUS-CHANGED":
             return {
@@ -38,7 +47,7 @@ export const dialogsReducer = (state: DialogsStateType = initialState, action: A
 //TODO----------------------создаем ACTION-CREATORS----------
 export const actions = {
 
-    messagesReceived: (messages: ChatMessageType[]) => {
+    messagesReceived: (messages: ChatMessageAPIType[]) => {
         return {
             type: "SOCIAL-NETWORK/DIALOGS/MESSAGES-RECEIVED",
             payload: { messages }
@@ -53,12 +62,12 @@ export const actions = {
 }
 
 //TODO----------------------THUNK-CREATORS----------
-let _newMessageHandler: ((messages: ChatMessageType[]) => void) | null = null;
+let _newMessageHandler: ((messages: ChatMessageAPIType[]) => void) | null = null;
 const newMessageHandlerCreator = (dispatch: Dispatch) => {
     if (_newMessageHandler !== null) {
         return _newMessageHandler
     }
-    _newMessageHandler = (messages: ChatMessageType[]) => {
+    _newMessageHandler = (messages: ChatMessageAPIType[]) => {
         dispatch(actions.messagesReceived(messages))
     }
     return _newMessageHandler

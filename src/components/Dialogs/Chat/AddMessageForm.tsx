@@ -16,7 +16,7 @@ export const AddMessageForm: React.FC = React.memo(() => {
             return
         }
         dispatch(sendMessage(message))
-        setMessage("")
+        setMessage('')
     }
     return (
         <div className={d.dialogs}>
