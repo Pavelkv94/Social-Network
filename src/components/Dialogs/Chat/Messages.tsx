@@ -32,7 +32,7 @@ export const Messages: React.FC<{}> = React.memo(() => {
 
     return (
         <div className={d.messagesContainer} onScroll={scrollHandler}>
-            {messages.map((m) => <Message message={m} key={m.id} />)}
+            {messages.map((u) => <Message user={u} key={u.id} />)}
 
             <div ref={messagesAnchorRef}></div>
         </div>

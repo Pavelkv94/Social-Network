@@ -51,3 +51,16 @@
     overflow: auto;
     scroll-behavior: smooth;
 }
+.message {
+    font-family: 'Ubuntu', sans-serif;
+    display: flex;
+    margin: 5px;
+    padding: 5px;
+}
+.userName {
+    font-weight: 600;
+    font-size: 14px;
+}
+.messageContent {
+    margin-left: 10px;
+}

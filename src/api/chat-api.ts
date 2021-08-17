@@ -73,6 +73,7 @@ function createSocket() {
 export const chatAPI = {
     //подписаться на новые сообщения
     subscribe(eventName: EventsNames, callback: MessagesReceivedSubscriberType | StatusChangedSubscriberType | null) {
+
         //@ts-ignore
         subscribers[eventName].push(callback);
         //вернем функцию которую если вызвать то мы отпишемся(unsubscribe)

@@ -5,9 +5,8 @@ import { ProfileStatus } from './ProfileStatus';
 import { Contacts } from './Contacts/Contacts'
 import React, { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { ProfileReduxDataForm } from './ProfileDataForm/ProfileDataForm'
-import { Card, Button } from 'antd';
+import { Card } from 'antd';
 import { EditOutlined, EllipsisOutlined, SettingOutlined } from '@ant-design/icons';
-import { profile } from 'console';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUsers } from '../../../redux/usersSelectors';
 import { getUsersThunkCreator } from '../../../redux/usersReducer';
