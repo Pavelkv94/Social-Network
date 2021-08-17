@@ -5,6 +5,8 @@ import { ProfileDataType } from '../../redux/profileReducer';
 import { ReduxStateType } from '../../redux/redux-store';
 import { MyPostsContainer } from './MyPosts/MyPostsContainer';
 import { ProfileInfo } from './ProfileInfo/ProfileInfo';
+import { Empty } from 'antd';
+
 export type ProfileType = {
   profile: ProfileDataType | null
   isOwner: boolean
@@ -33,7 +35,7 @@ export const Profile = React.memo((props: ProfileType) => {
         isOwner={props.isOwner}
       />
       <hr />
-      {!props.isOwner ? <MyPostsContainer /> : <div style={{ fontSize: "24px", textDecoration: "underline", opacity: "0.8" }}>There are no posts yet...</div>}
+      {!props.isOwner ? <MyPostsContainer /> : <Empty />}
 
     </div>
   )

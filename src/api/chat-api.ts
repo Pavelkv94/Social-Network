@@ -1,56 +1,90 @@
+import { StatusType } from './../redux/dialogsReducer';
 import { ChatMessageType } from "../components/Dialogs/Chat/Chat";
-import { ProfileDataType } from "../redux/profileReducer";
-import { PhotosType } from "../redux/usersReducer";
-import { APIResponseType, instance } from "./api";
 
-type SubscriberType = (messages: ChatMessageType[]) => void
 
-let subscribers = [] as SubscriberType[]
+type MessagesReceivedSubscriberType = (messages: ChatMessageType[]) => void
+type StatusChangedSubscriberType = (status: StatusType) => void
+
+type EventsNames = 'messages-received' | 'status-changed'
+
+const subscribers = {
+    'messages-received': [] as MessagesReceivedSubscriberType[],
+    'status-changed': [] as StatusChangedSubscriberType[]
+}
 
 let socket: WebSocket | null;
 
+//событие когда канал закрылся и делаем реконнект
 const closeHandler = () => {
     setTimeout(() => {
         createSocket();
     }, 3000);
 }
+//событие когда ошибка
+const errorHandler = () => {
+    notyfySubscribersAboutStatus('error')
+    console.log('Error, refresh Page')
+}
 
 const messageHandler = (e: MessageEvent) => {
     //распарсим наши сообщения и засунем в subscribers
     const newMessages = JSON.parse(e.data);
-    subscribers.forEach(s => s(newMessages))
+    subscribers['messages-received'].forEach(s => s(newMessages))
+}
+//событие когда канал открылся
+const openHandler = () => {
+    notyfySubscribersAboutStatus('ready')
 }
 
+//выносим одинаковые строки кода в одну функцию зачистки
+const cleanUp = () => {
+    socket?.removeEventListener('close', closeHandler);
+    socket?.removeEventListener('message', messageHandler)
+    socket?.removeEventListener('open', openHandler)
+    socket?.removeEventListener('error', errorHandler)
+}
+//уведомляем подписчика
+const notyfySubscribersAboutStatus = (status: StatusType) => {
+    subscribers['status-changed'].forEach(s => s(status))
+}
 
 function createSocket() {
     //если вебсокет уже был то перед тем как делать новйы делаем отписку(делаем cleanup)
     if (socket !== null) {
         //отписываемся
-        socket?.removeEventListener('close', closeHandler);
+        cleanUp();
         //закрываем вебсокет
         socket?.close()
     }
     socket = new WebSocket("wss://social-network.samuraijs.com/handlers/ChatHandler.ashx")
 
+    notyfySubscribersAboutStatus('pending');
+
     //это событие срабатывает если сокет закрывается(падает инет) и мы можем сделать реконнект
     socket?.addEventListener('close', closeHandler)
     socket?.addEventListener('message', messageHandler)
+    socket?.addEventListener('open', openHandler)
+    socket?.addEventListener('error', errorHandler)
+
 }
 
 
 export const chatAPI = {
     //подписаться на новые сообщения
-    subscribe(callback: SubscriberType) {
-        subscribers.push(callback);
+    subscribe(eventName: EventsNames, callback: MessagesReceivedSubscriberType | StatusChangedSubscriberType | null) {
+        //@ts-ignore
+        subscribers[eventName].push(callback);
         //вернем функцию которую если вызвать то мы отпишемся(unsubscribe)
         //значит отфильтруем наши subscribers и оставим только те которые подписаны
         return () => {
-            subscribers = subscribers.filter(s => s !== callback)
+            //@ts-ignore
+            subscribers[eventName] = subscribers[eventName].filter(s => s !== callback)
         }
     },
     //та же самая фкнцкия отписки (2й вариант)
-    unSubscribe(callback: SubscriberType) {
-        subscribers = subscribers.filter(s => s !== callback)
+    unSubscribe(eventName: EventsNames, callback: MessagesReceivedSubscriberType | StatusChangedSubscriberType | null) {
+        //@ts-ignore
+        subscribers[eventName] = subscribers[eventName].filter(s => s !== callback)
     },
     sendMessage(message: string) {
         socket?.send(message)
@@ -61,9 +95,9 @@ export const chatAPI = {
     },
     //создаем метод для закрытия Ws тоннеля и отписки
     stop() {
-        subscribers = [];
-        socket?.removeEventListener('close', closeHandler);
-        socket?.removeEventListener('message', messageHandler);
+        subscribers['messages-received'] = [];
+        subscribers['status-changed'] = [];
+        cleanUp();
         socket?.close()
 
     }

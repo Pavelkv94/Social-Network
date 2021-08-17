@@ -83,8 +83,7 @@ class App extends React.Component<AppPropsType> {
             className="site-layout-background"
             style={{
               padding: 24,
-              minHeight: 280,
-              //backgroundColor: "#a4d3ff"
+              minHeight: '95vh',
             }}
 
           >

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { startMessagesListening, stopMessagesListening } from '../../../redux/dialogsReducer';
+import { useDispatch, useSelector } from 'react-redux';
+import { startMessagesListening, StatusType, stopMessagesListening } from '../../../redux/dialogsReducer';
+import { ReduxStateType } from '../../../redux/redux-store';
 import { AddMessageForm } from './AddMessageForm';
 import d from "./Chat.module.css"
 import { Messages } from './Messages';
@@ -19,22 +20,28 @@ export type ChatMessageType = {
 export const Chat: React.FC<ChatType> = React.memo((props) => {
 
     const dispatch = useDispatch();
+    const status = useSelector<ReduxStateType, StatusType>(state => state.dialogsPage.status)
+
 
     useEffect(() => {
         dispatch(startMessagesListening())
         //Делаем отписку
-        return ()=>{
+        return () => {
             dispatch(stopMessagesListening())
         }
     }, [])
 
 
-
-
     return (
         <div className={d.chatContainer}>
-            <Messages />
-            <AddMessageForm />
+            {status === 'error'
+                && <div>Some Error occuped. Please refresh your page.</div>
+            }
+            <>
+                <Messages />
+                <AddMessageForm />
+            </>
+
 
         </div>
     )

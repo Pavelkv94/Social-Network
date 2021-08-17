@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { sendMessage } from '../../../redux/dialogsReducer';
+import { useDispatch, useSelector } from 'react-redux';
+import { sendMessage, StatusType } from '../../../redux/dialogsReducer';
+import { ReduxStateType } from '../../../redux/redux-store';
 import d from "./Chat.module.css"
 
 export const AddMessageForm: React.FC = React.memo(() => {
@@ -9,6 +10,7 @@ export const AddMessageForm: React.FC = React.memo(() => {
 
     const dispatch = useDispatch();
 
+    const status = useSelector<ReduxStateType, StatusType>(state => state.dialogsPage.status)
     const sendMessageHandler = () => {
         if (!message) {
             return
@@ -23,7 +25,7 @@ export const AddMessageForm: React.FC = React.memo(() => {
             </div>
 
             <div>
-                <button disabled={false} onClick={sendMessageHandler}>send</button>
+                <button disabled={status !== 'ready'} onClick={sendMessageHandler}>send</button>
             </div>
 
 
