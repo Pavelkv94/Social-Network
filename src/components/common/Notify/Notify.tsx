@@ -12,14 +12,14 @@ export const Notify = () => {
 
     const openNotification = (placement: any) => {
         notification.info({
-            message: `New Message`,
-            description: messages[messages.length - 1]?.message,
+            message: `New Message from ${messages[messages.length - 1]?.userName}`,
+            description: `${messages[messages.length - 1]?.message}`,
             placement,
 
         });
     };
     useEffect(() => {
-        if(isAuth) {
+        if (isAuth) {
             openNotification('bottomRight')
         }
         // if (userId || isAuth) {

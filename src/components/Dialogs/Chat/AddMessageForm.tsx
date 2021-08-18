@@ -1,5 +1,5 @@
 import { Button } from 'antd';
-import React, { KeyboardEventHandler, useEffect, useState } from 'react';
+import React, {  useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StatusType } from '../../../api/chat-api';
 import { sendMessage } from '../../../redux/chat-reducer';
@@ -41,7 +41,7 @@ export const AddMessageForm: React.FC = React.memo(() => {
                 <Button type="primary" onClick={sendMessageHandler} disabled={status !== 'ready'}>Send</Button>
                 {/* <button disabled={status !== 'ready'} onClick={sendMessageHandler}>send</button> */}
                 <div className={d.emojiBlock}>
-                    {emoji.unicode.map((m: any) => <div className={d.smile} onClick={() => setMessage(message+m)}>{m}</div>)}
+                    {emoji.unicode.map((m: any) => <div className={d.smile} onClick={() => setMessage(message+m)} key={Math.random()}>{m}</div>)}
                 </div>
             </div>
 

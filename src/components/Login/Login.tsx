@@ -1,13 +1,12 @@
 import React from 'react';
-import { Field, InjectedFormProps, reduxForm } from "redux-form";
-import { CreateField, GetStringKeys, Input } from './../common/FormsControl/FormControl'
+import { InjectedFormProps, reduxForm } from "redux-form";
+import { CreateField, Input } from './../common/FormsControl/FormControl'
 import { requiredField } from "../../utils/validators/validators";
-import { connect, useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { login } from './../../redux/authReducer'
 import { Redirect } from "react-router-dom";
 import s from "./Login.module.css"
 import { ReduxStateType } from '../../redux/redux-store';
-import { Button } from 'antd';
 
 //type LoginFormValuesTypeKeys = GetStringKeys<LoginFormValuesType>
 type LoginFormOwnProps = {
@@ -25,8 +24,8 @@ const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnPro
                         </a>
                     </p>
                     <p>or use common test account credentials:</p>
-                    <p>Email: <em>free@samuraijs.com</em></p>
-                    <p>Password: <em>free</em></p>
+                    <p>Email: <em>pavel.kv94@yandex.by</em></p>
+                    <p>Password: <em>123456</em></p>
                 </div>
                 <form onSubmit={handleSubmit}>
                     {CreateField("Email", 'email', [requiredField], Input)}

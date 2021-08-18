@@ -3,17 +3,16 @@ import { Preloader } from '../../common/Preloader/Preloader';
 import p from './ProfileInfo.module.css'
 import { ProfileStatus } from './ProfileStatus';
 import { Contacts } from './Contacts/Contacts'
-import React, { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { ProfileReduxDataForm } from './ProfileDataForm/ProfileDataForm'
 import { Card } from 'antd';
 import { EditOutlined, EllipsisOutlined, SettingOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUsers } from '../../../redux/usersSelectors';
 import { getUsersThunkCreator } from '../../../redux/usersReducer';
-import { Avatar, Image } from 'antd';
+import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { NavLink } from 'react-router-dom';
-import { Input } from 'antd';
 import { colorArray } from '../../Users/User/User';
 
 
@@ -111,7 +110,7 @@ export function ProfileInfo(props: PropsType) {
           ]}
         >
           <span className={p.titlePeople}>Maybe you know them:</span>
-          {users.map((u) => <NavLink to={`/profile/${u.id}`}><div className={p.user}><Avatar icon={<UserOutlined />} src={u.photos.small} style={{ backgroundColor: colorArray[Math.floor(Math.random() * 10)] }} /> {u.name}</div></NavLink>)}
+          {users.map((u) => <NavLink to={`/profile/${u.id}`} key={Math.random()}><div className={p.user}><Avatar icon={<UserOutlined />} src={u.photos.small} style={{ backgroundColor: colorArray[Math.floor(Math.random() * 10)] }} /> {u.name}</div></NavLink>)}
 
         </Card>
       </div>

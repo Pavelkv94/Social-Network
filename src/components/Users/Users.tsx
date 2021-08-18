@@ -1,6 +1,5 @@
-import { FilterType, followThunkCreator, getUsersThunkCreator, unFollowThunkCreator, UsersOfSearchType } from '../../redux/usersReducer';
+import { FilterType, followThunkCreator, getUsersThunkCreator, unFollowThunkCreator } from '../../redux/usersReducer';
 import style from './Users.module.css'
-import { Paginator } from './Paginator'
 import { User } from './User/User';
 import { UsersSearchForm } from './UsersSearchForm';
 import React, { useEffect } from 'react';
@@ -96,13 +95,6 @@ export const Users = React.memo((props: UsersType) => {
                         showSizeChanger={false}
                     />
                 </div>
-
-
-                {/* <Paginator
-                    currentPage={currentPage}
-                    pageSize={pageSize}
-                    totalItemsCount={totalUsersCount}
-                    onPageChanged={onPageChanged} /> */}
 
                 <div className={style.usersGrid}>
                     {
