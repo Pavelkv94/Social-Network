@@ -1,0 +1,35 @@
+.loginContainer {
+    background-color: white;
+    width: 100%;
+    height: 85vh;
+    position: relative;
+}
+
+.loginImg {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 350px;
+    height: 300px;
+    background: linear-gradient( rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5)), url("https://p0.pikist.com/photos/904/370/network-earth-internet-globe-global-communication-digitization-world-technology.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.loginFormContainer {
+    border: 1px solid black;
+    width: 350px;
+    height: 380px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.description {
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+}

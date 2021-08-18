@@ -115,6 +115,13 @@ export const Users = React.memo((props: UsersType) => {
                         />
                         )
                     }</div>
+                <Pagination
+                    className={style.paginator}
+                    defaultCurrent={currentPage}
+                    total={totalUsersCount}
+                    onChange={onPageChanged}
+                    showSizeChanger={false}
+                />
             </div>}
 
 

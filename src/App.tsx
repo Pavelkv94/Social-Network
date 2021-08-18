@@ -26,6 +26,7 @@ const ProfileContainer = React.lazy(() => import('./components/Profile/ProfileCo
 
 type AppPropsType = {
   initialized: boolean
+  isAuth: boolean
   initializeApp: () => void
 }
 
@@ -67,10 +68,16 @@ class App extends React.Component<AppPropsType> {
 
       <Layout>
         <Notify />
-        <Sider trigger={null} collapsible collapsed={this.state.collapsed} >
+        {
+          this.props.isAuth &&
+          <Sider trigger={null} collapsible collapsed={this.state.collapsed} >
 
-          <Navbar />
-        </Sider>
+            <Navbar />
+
+          </Sider>
+        }
+
+
         <Layout className="site-layout">
           <HeaderContainer collapsed={this.state.collapsed} callback={this.toggle} />
           {/* <Header className="site-layout-background" style={{ padding: 0, color: "red" }}>
@@ -132,7 +139,8 @@ class App extends React.Component<AppPropsType> {
   }
 }
 const mapStateToProps = (state: ReduxStateType) => ({
-  initialized: state.app.initialized
+  initialized: state.app.initialized,
+  isAuth: state.auth.isAuth
 })
 
 let AppContainer = compose<React.ComponentType>(

@@ -1,7 +1,7 @@
-import { Field, InjectedFormProps } from "redux-form"
+import { Button } from "antd"
 import { requiredField } from "../../../utils/validators/validators"
 import { CreateField, Input } from "../../common/FormsControl/FormControl"
-import s from "./../../common/FormsControl/FormControl.module.css"
+import s from "./../Login.module.css"
 
 export type FormDataType = {
     email: string
@@ -12,7 +12,8 @@ export type FormDataType = {
 
 export const LoginForm = ({ handleSubmit, error }: any) => {
     return (
-        <form onSubmit={handleSubmit}>
+
+        <form onSubmit={handleSubmit} >
             {CreateField("Email", "email", [requiredField], Input)}
             {CreateField("Password", "password", [requiredField], Input, { type: "password" })}
             {CreateField(null, "rememberMe", [], Input, { type: "checkbox" }, "remember me")}
@@ -25,6 +26,7 @@ export const LoginForm = ({ handleSubmit, error }: any) => {
                 <button>Login</button>
             </div>
         </form>
+
     )
 }
 

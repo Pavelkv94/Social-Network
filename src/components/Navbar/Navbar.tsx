@@ -15,9 +15,10 @@ import { ReduxStateType } from '../../redux/redux-store';
 
 export const Navbar = React.memo(() => {
     const isAuth = useSelector<ReduxStateType, boolean>(state => state.auth.isAuth)
-    
+
     return (<>
-{isAuth && <Menu theme="dark" mode="inline" defaultSelectedKeys={['1']}>
+        <div className={classes.empty}></div>
+        {isAuth && <Menu theme="dark" mode="inline" defaultSelectedKeys={['1']}>
             <Menu.Item key="1" icon={<UserOutlined />}>
                 <NavLink to="/profile" > Profile</NavLink>
             </Menu.Item>
@@ -35,8 +36,8 @@ export const Navbar = React.memo(() => {
             </Menu.Item>
 
         </Menu>}
-        
-        </>
+
+    </>
         // <nav className={classes.nav} >
         //     <div className={classes.item} ><NavLink to="/profile" activeClassName={classes.active}> Profile</NavLink></div>
         //     <div className={classes.item}><NavLink to="/dialogs" activeClassName={classes.active}>Messages</NavLink></div>

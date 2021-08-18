@@ -5,8 +5,9 @@ import { requiredField } from "../../utils/validators/validators";
 import { connect, useDispatch, useSelector } from "react-redux";
 import { login } from './../../redux/authReducer'
 import { Redirect } from "react-router-dom";
-import style from "./../common/FormsControl/FormControl.module.css"
+import s from "./Login.module.css"
 import { ReduxStateType } from '../../redux/redux-store';
+import { Button } from 'antd';
 
 //type LoginFormValuesTypeKeys = GetStringKeys<LoginFormValuesType>
 type LoginFormOwnProps = {
@@ -16,23 +17,35 @@ type LoginFormOwnProps = {
 const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnProps> & LoginFormOwnProps>
     = ({ handleSubmit, error, captchaUrl }) => {
         return (
-            <form onSubmit={handleSubmit}>
-                {CreateField("Email", 'email', [requiredField], Input)}
-                {CreateField("Password", "password", [requiredField], Input, { type: "password" })}
-                {CreateField(null, "rememberMe", [], Input, { type: "checkbox" }, "remember me")}
-
-                {captchaUrl && <img src={captchaUrl} />}
-                {captchaUrl && CreateField("Symbols from image", "captcha", [requiredField], Input, {})}
-
-
-                {error && <div className={style.formSummaryError}>
-                    {error}
+            <div className={s.loginFormContainer}>
+                <div className={s.description}>
+                    <p>To log in get registered
+                        <a href={'https://social-network.samuraijs.com/'}
+                            target={'_blank'}> here
+                        </a>
+                    </p>
+                    <p>or use common test account credentials:</p>
+                    <p>Email: <em>pppyoqaqd@emltmp.com</em></p>
+                    <p>Password: <em>123456789</em></p>
                 </div>
-                }
-                <div>
-                    <button >Login</button>
-                </div>
-            </form>
+                <form onSubmit={handleSubmit}>
+                    {CreateField("Email", 'email', [requiredField], Input)}
+                    {CreateField("Password", "password", [requiredField], Input, { type: "password" })}
+                    {CreateField(null, "rememberMe", [], Input, { type: "checkbox" }, "remember me")}
+
+                    {captchaUrl && <img src={captchaUrl} />}
+                    {captchaUrl && CreateField("Symbols from image", "captcha", [requiredField], Input, {})}
+
+
+                    {error && <div className={s.formSummaryError}>
+                        {error}
+                    </div>
+                    }
+                    <div>
+                        <button >Login</button>
+                    </div>
+                </form>
+            </div>
         )
     }
 
@@ -69,9 +82,9 @@ export const Login: React.FC = () => {
         return <Redirect to={"/profile"} />
     }
 
-    return <div>
-        <h1>Login</h1>
+    return <div className={s.loginContainer}>
         <LoginReduxForm onSubmit={onSubmit} captchaUrl={captchaUrl} />
+        <div className={s.loginImg}></div>
     </div>
 }
 // const mapStateToProps = (state: ReduxStateType): MapStatePropsType => ({

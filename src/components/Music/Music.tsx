@@ -43,18 +43,18 @@ export const Music = React.memo((props: any) => {
         }]
 
     //*-----------------
-    const [currentSongIndex, setCurrentSongIndex] = useState(0);
-    const [nextSongIndex, setNextSongIndex] = useState(0);
+    // const [currentSongIndex, setCurrentSongIndex] = useState(0);
+    // const [nextSongIndex, setNextSongIndex] = useState(0);
 
-    useEffect(() => {
-        setNextSongIndex(() => {
-            if (currentSongIndex + 1 > songs.length - 1) {
-                return 0;
-            } else {
-                return currentSongIndex + 1;
-            }
-        });
-    }, [currentSongIndex]);
+    // useEffect(() => {
+    //     setNextSongIndex(() => {
+    //         if (currentSongIndex + 1 > songs.length - 1) {
+    //             return 0;
+    //         } else {
+    //             return currentSongIndex + 1;
+    //         }
+    //     });
+    // }, [currentSongIndex]);
 
     //*-----------------
 
