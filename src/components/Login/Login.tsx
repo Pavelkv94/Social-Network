@@ -25,8 +25,8 @@ const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnPro
                         </a>
                     </p>
                     <p>or use common test account credentials:</p>
-                    <p>Email: <em>pppyoqaqd@emltmp.com</em></p>
-                    <p>Password: <em>123456789</em></p>
+                    <p>Email: <em>free@samuraijs.com</em></p>
+                    <p>Password: <em>free</em></p>
                 </div>
                 <form onSubmit={handleSubmit}>
                     {CreateField("Email", 'email', [requiredField], Input)}
