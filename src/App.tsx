@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter, Route, withRouter, Switch, NavLink } from 'react-router-dom';
+import { HashRouter, Route, withRouter, Switch, NavLink, BrowserRouter } from 'react-router-dom';
 import './App.css';
 import 'antd/dist/antd.css';
 import { Music } from './components/Music/Music';
@@ -148,12 +148,12 @@ let AppContainer = compose<React.ComponentType>(
   connect(mapStateToProps, { initializeApp }))(App)
 //HashRouter  идет отсчет от корня
 const SamuraiJSApp: React.FC = () => {
-  return <HashRouter
+  return <BrowserRouter
   //BrowserRouter   basename={process.env.PUBLIC_URL}
   >
     <Provider store={store}>
       <AppContainer />
     </Provider>
-  </HashRouter>
+  </BrowserRouter>
 }
 export default SamuraiJSApp;
