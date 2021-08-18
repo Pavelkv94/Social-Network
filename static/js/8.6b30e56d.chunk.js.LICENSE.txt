@@ -1,0 +1,1 @@
+//!error не срабатывает chatAPI.stop()
