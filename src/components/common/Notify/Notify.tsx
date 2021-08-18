@@ -19,10 +19,13 @@ export const Notify = () => {
         });
     };
     useEffect(() => {
-        if (userId || isAuth) {
-            messages[messages.length - 1].userId !== userId &&
-                openNotification('bottomRight')
+        if(isAuth) {
+            openNotification('bottomRight')
         }
+        // if (userId || isAuth) {
+        //     messages[messages.length - 1].userId !== userId &&
+        //         openNotification('bottomRight')
+        // }
     }, [messages])
     return (<>
 
