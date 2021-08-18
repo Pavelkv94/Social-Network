@@ -148,12 +148,12 @@ let AppContainer = compose<React.ComponentType>(
   connect(mapStateToProps, { initializeApp }))(App)
 //HashRouter  идет отсчет от корня
 const SamuraiJSApp: React.FC = () => {
-  return <BrowserRouter
+  return <HashRouter
   //BrowserRouter   basename={process.env.PUBLIC_URL}
   >
     <Provider store={store}>
       <AppContainer />
     </Provider>
-  </BrowserRouter>
+  </HashRouter>
 }
 export default SamuraiJSApp;
