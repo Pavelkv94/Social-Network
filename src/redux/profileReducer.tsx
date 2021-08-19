@@ -59,7 +59,7 @@ export const profileReducer = (state: ProfileStateType = initialState, action: A
                 id: "5",
                 message: action.postMessage,
                 src: "https://cs7.pikabu.ru/post_img/big/2018/10/20/9/154004999513599819.jpg",
-                name: "Han Solo"
+                name: "PavelKv94"
             };
             return {
                 ...state,
