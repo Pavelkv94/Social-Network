@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/Social-Network/static/css/main.faf75756.chunk.css",
-    "main.js": "/Social-Network/static/js/main.0a86af4b.chunk.js",
-    "main.js.map": "/Social-Network/static/js/main.0a86af4b.chunk.js.map",
+    "main.js": "/Social-Network/static/js/main.fd405a43.chunk.js",
+    "main.js.map": "/Social-Network/static/js/main.fd405a43.chunk.js.map",
     "runtime-main.js": "/Social-Network/static/js/runtime-main.128fbbfd.js",
     "runtime-main.js.map": "/Social-Network/static/js/runtime-main.128fbbfd.js.map",
     "static/css/2.97a13557.chunk.css": "/Social-Network/static/css/2.97a13557.chunk.css",
@@ -42,6 +42,6 @@
     "static/css/2.97a13557.chunk.css",
     "static/js/2.827f0eda.chunk.js",
     "static/css/main.faf75756.chunk.css",
-    "static/js/main.0a86af4b.chunk.js"
+    "static/js/main.fd405a43.chunk.js"
   ]
 }
