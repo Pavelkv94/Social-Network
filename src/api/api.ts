@@ -12,7 +12,7 @@ export type UserMessageType = {
 export const instance = axios.create({
     withCredentials: true,
     baseURL: "https://social-network.samuraijs.com/api/1.0/",
-    headers: { "API-KEY": "22fb0358-8da6-4e56-907c-49cc186ecf5f" }
+    headers: { "API-KEY": "d97a07a4-ff33-4e06-9242-469ab6bb62a7" }
 
 });
 //авторизация
